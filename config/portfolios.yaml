@@ -1,0 +1,10 @@
+# Carteras que ejecuta el worker. Todas en PAPER. Pasar a LIVE requiere autorización humana
+# explícita y no se hace desde este fichero.
+- name: principal
+  db_env: CQS_DB_URL
+  limits: config/risk_limits.yaml
+  symbols: [BTC/EUR, ETH/EUR]
+- name: doge
+  db_env: CQS_DOGE_DB_URL
+  limits: config/risk_limits_doge.yaml
+  symbols: [DOGE/EUR]

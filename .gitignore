@@ -13,3 +13,6 @@ __pycache__/
 node_modules/
 .next/
 secrets/
+
+deploy/.env
+!.env.example

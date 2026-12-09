@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import sys
 from pathlib import Path
 
@@ -28,7 +29,7 @@ from cqs.persistence.store import StateStore, equity_snapshots, trades
 from cqs.risk import RiskLimits
 
 SYMBOLS = ("BTC/EUR", "ETH/EUR")
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(os.environ.get("CQS_ROOT") or Path(__file__).resolve().parents[3])
 
 
 def fetch_market(

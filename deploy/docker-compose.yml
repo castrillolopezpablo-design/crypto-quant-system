@@ -1,0 +1,90 @@
+# Stack del servidor (Hetzner u otro VPS). Solo PAPER.
+#   cp deploy/.env.example deploy/.env && chmod 600 deploy/.env   # rellenar
+#   docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+# Solo Caddy publica puertos (80/443). Postgres, API y worker quedan en la red interna.
+
+x-hardening: &hardening
+  restart: unless-stopped
+  read_only: true
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  tmpfs: [/tmp]
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "5" }
+
+services:
+  db:
+    image: ${POSTGRES_IMAGE:-postgres:17-alpine}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cqs
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD}
+      POSTGRES_DB: cqs
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cqs -d cqs"]
+      interval: 10s
+      retries: 10
+    networks: [internal]
+
+  api:
+    <<: *hardening
+    build: { context: .., dockerfile: deploy/engine.Dockerfile, args: { PYTHON_IMAGE: "${PYTHON_IMAGE:-python:3.12-slim}" } }
+    image: cqs-engine:latest
+    environment:
+      CQS_DB_URL: postgresql+psycopg://cqs:${POSTGRES_PASSWORD}@db:5432/cqs
+      CQS_LIMITS: /app/config/risk_limits.yaml
+      CQS_READ_TOKEN_SHA256: ${CQS_READ_TOKEN_SHA256:?falta}
+      CQS_ADMIN_TOKEN_SHA256: ${CQS_ADMIN_TOKEN_SHA256:?falta}
+      CQS_CORS_ORIGIN: ${CQS_CORS_ORIGIN:-}
+    depends_on: { db: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=3)"]
+      interval: 30s
+      retries: 3
+    networks: [internal, web]
+
+  worker:
+    <<: *hardening
+    image: cqs-engine:latest
+    command: ["python", "-m", "cqs.worker"]
+    environment:
+      CQS_DB_URL: postgresql+psycopg://cqs:${POSTGRES_PASSWORD}@db:5432/cqs
+      CQS_DOGE_DB_URL: postgresql+psycopg://cqs:${POSTGRES_PASSWORD}@db:5432/cqs_doge
+      CQS_HEARTBEAT: /tmp/heartbeat
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      # Sin claves de exchange: en PAPER solo se usan datos públicos de Bitvavo.
+    depends_on:
+      db: { condition: service_healthy }
+      api: { condition: service_started }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,time,sys;sys.exit(time.time()-os.path.getmtime('/tmp/heartbeat')>300)"]
+      interval: 60s
+      start_period: 120s
+      retries: 3
+    networks: [internal, egress]
+
+  caddy:
+    image: ${CADDY_IMAGE:-caddy:2-alpine}
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      API_DOMAIN: ${API_DOMAIN:?falta API_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [api]
+    networks: [web]
+
+networks:
+  internal: { internal: true }   # sin salida a internet
+  web: {}
+  egress: {}                     # el worker necesita salir a la API pública de Bitvavo
+
+volumes:
+  pgdata: {}
+  caddy_data: {}

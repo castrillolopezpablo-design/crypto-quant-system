@@ -1,0 +1,12 @@
+# HTTPS automático (Let's Encrypt) para la API. El dashboard vive en Vercel.
+{$API_DOMAIN} {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=63072000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+		-Server
+	}
+	reverse_proxy api:8000
+}
