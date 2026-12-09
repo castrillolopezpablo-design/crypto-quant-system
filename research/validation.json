@@ -1,0 +1,1917 @@
+[
+  {
+    "exchange": "bitvavo",
+    "symbol": "BTC/EUR",
+    "strategy": "trend",
+    "period": "2021-10-28 a 2026-12-09",
+    "full": {
+      "trades": 55,
+      "net_profit": 13.5991,
+      "net_return_pct": 2.7198,
+      "cagr_pct": 0.4641,
+      "sharpe": 0.2486,
+      "sortino": 0.1055,
+      "max_drawdown_pct": 4.6672,
+      "profit_factor": 1.2482,
+      "win_rate_pct": 30.9091,
+      "expectancy_eur": 0.2473,
+      "expectancy_R": 0.1091,
+      "avg_trade_pct": 0.4869,
+      "total_costs": 16.3508,
+      "exposure_pct": 9.3177,
+      "years": 5.796
+    },
+    "full_spread_slippage_eur": 4.91,
+    "full_kraken_net_profit": -4.24,
+    "oos": {
+      "trades": 34,
+      "net_profit": -18.11,
+      "expectancy_R": -0.231,
+      "profit_factor": 0.58,
+      "sharpe_trades": -0.67,
+      "compounded_return_pct": -3.59
+    },
+    "walk_forward_windows": [
+      {
+        "test_start": "2023-10-28 12:00:00+00:00",
+        "test_end": "2024-04-28 12:00:00+00:00",
+        "params": {
+          "breakout_n": 20,
+          "stop_atr": 2.5,
+          "trail_atr": 3.5
+        },
+        "train_expectancy_R": 0.7994791104746447,
+        "oos_trades": 8,
+        "oos_expectancy_R": 0.25233824514950354,
+        "oos_net_profit": 4.027506817123253
+      },
+      {
+        "test_start": "2024-04-28 12:00:00+00:00",
+        "test_end": "2024-10-28 12:00:00+00:00",
+        "params": {
+          "breakout_n": 20,
+          "stop_atr": 2.5,
+          "trail_atr": 2.5
+        },
+        "train_expectancy_R": 1.0858408753488742,
+        "oos_trades": 9,
+        "oos_expectancy_R": -0.376502133192105,
+        "oos_net_profit": -7.752922073045113
+      },
+      {
+        "test_start": "2024-10-28 12:00:00+00:00",
+        "test_end": "2025-04-28 12:00:00+00:00",
+        "params": {
+          "breakout_n": 40,
+          "stop_atr": 2.5,
+          "trail_atr": 2.5
+        },
+        "train_expectancy_R": 0.6868085410138556,
+        "oos_trades": 8,
+        "oos_expectancy_R": -0.37798315275526423,
+        "oos_net_profit": -6.691239602493056
+      },
+      {
+        "test_start": "2025-04-28 12:00:00+00:00",
+        "test_end": "2025-10-28 12:00:00+00:00",
+        "params": {
+          "breakout_n": 40,
+          "stop_atr": 2.5,
+          "trail_atr": 2.5
+        },
+        "train_expectancy_R": 0.2964755071515511,
+        "oos_trades": 6,
+        "oos_expectancy_R": -0.3941398777884639,
+        "oos_net_profit": -5.235442422280357
+      },
+      {
+        "test_start": "2025-10-28 12:00:00+00:00",
+        "test_end": "2026-04-28 12:00:00+00:00",
+        "params": {
+          "breakout_n": 40,
+          "stop_atr": 3.5,
+          "trail_atr": 2.5
+        },
+        "train_expectancy_R": -0.11016772093470553,
+        "oos_trades": 0,
+        "oos_expectancy_R": 0.0,
+        "oos_net_profit": 0.0
+      },
+      {
+        "test_start": "2026-04-28 12:00:00+00:00",
+        "test_end": "2026-10-28 12:00:00+00:00",
+        "params": {
+          "breakout_n": 40,
+          "stop_atr": 3.5,
+          "trail_atr": 3.5
+        },
+        "train_expectancy_R": -0.2877986803359924,
+        "oos_trades": 3,
+        "oos_expectancy_R": -0.36068083411120994,
+        "oos_net_profit": -2.4628363425652537
+      },
+      {
+        "test_start": "2026-10-28 12:00:00+00:00",
+        "test_end": "2026-12-09 08:00:00+00:00",
+        "params": {
+          "breakout_n": 10,
+          "stop_atr": 3.5,
+          "trail_atr": 2.5
+        },
+        "train_expectancy_R": -0.21809230173495642,
+        "oos_trades": 0,
+        "oos_expectancy_R": 0.0,
+        "oos_net_profit": 0.0
+      }
+    ],
+    "monte_carlo_dd": {
+      "p50": 5.54,
+      "p95": 8.95,
+      "p99": 10.26,
+      "prob_loss_pct": 88.04
+    },
+    "random_baseline": {
+      "percentile": 90.9,
+      "random_mean_pct": -0.463,
+      "strategy_pct": 0.489
+    },
+    "sensitivity_positive_pct": 94.4,
+    "buy_and_hold_pct": -16.2,
+    "passes_paper_criteria": false
+  },
+  {
+    "exchange": "bitvavo",
+    "symbol": "BTC/EUR",
+    "strategy": "mean_reversion",
+    "period": "2021-10-28 a 2026-12-09",
+    "full": {
+      "trades": 5,
+      "net_profit": 0.9074,
+      "net_return_pct": 0.1815,
+      "cagr_pct": 0.0313,
+      "sharpe": 0.1278,
+      "sortino": 0.0084,
+      "max_drawdown_pct": 0.6537,
+      "profit_factor": 1.3278,
+      "win_rate_pct": 60.0,
+      "expectancy_eur": 0.1815,
+      "expectancy_R": 0.1823,
+      "avg_trade_pct": 0.2289,
+      "total_costs": 1.5521,
+      "exposure_pct": 0.1417,
+      "years": 5.796
+    },
+    "full_spread_slippage_eur": 0.47,
+    "full_kraken_net_profit": -1.97,
+    "oos": {
+      "trades": 13,
+      "net_profit": -4.1,
+      "expectancy_R": -0.298,
+      "profit_factor": 0.51,
+      "sharpe_trades": -0.62,
+      "compounded_return_pct": -0.82
+    },
+    "walk_forward_windows": [
+      {
+        "test_start": "2023-10-28 12:00:00+00:00",
+        "test_end": "2024-04-28 12:00:00+00:00",
+        "params": {
+          "rsi_max": 30.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": -0.001617625292639054,
+        "oos_trades": 0,
+        "oos_expectancy_R": 0.0,
+        "oos_net_profit": 0.0
+      },
+      {
+        "test_start": "2024-04-28 12:00:00+00:00",
+        "test_end": "2024-10-28 12:00:00+00:00",
+        "params": {
+          "rsi_max": 30.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": -0.001617625292639054,
+        "oos_trades": 0,
+        "oos_expectancy_R": 0.0,
+        "oos_net_profit": 0.0
+      },
+      {
+        "test_start": "2024-10-28 12:00:00+00:00",
+        "test_end": "2025-04-28 12:00:00+00:00",
+        "params": {
+          "rsi_max": 35.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": 0.057555744906821,
+        "oos_trades": 5,
+        "oos_expectancy_R": -0.22418139657454103,
+        "oos_net_profit": -1.221158098706212
+      },
+      {
+        "test_start": "2025-04-28 12:00:00+00:00",
+        "test_end": "2025-10-28 12:00:00+00:00",
+        "params": {
+          "rsi_max": 35.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": -0.030487111806104583,
+        "oos_trades": 4,
+        "oos_expectancy_R": -0.5165631656504721,
+        "oos_net_profit": -2.1743510705051676
+      },
+      {
+        "test_start": "2025-10-28 12:00:00+00:00",
+        "test_end": "2026-04-28 12:00:00+00:00",
+        "params": {
+          "rsi_max": 35.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": -0.14764181853816613,
+        "oos_trades": 1,
+        "oos_expectancy_R": -0.19250837891054684,
+        "oos_net_profit": -0.21354335139278646
+      },
+      {
+        "test_start": "2026-04-28 12:00:00+00:00",
+        "test_end": "2026-10-28 12:00:00+00:00",
+        "params": {
+          "rsi_max": 35.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": -0.15172059675383712,
+        "oos_trades": 2,
+        "oos_expectancy_R": -0.041503671094872574,
+        "oos_net_profit": -0.042528950826181244
+      },
+      {
+        "test_start": "2026-10-28 12:00:00+00:00",
+        "test_end": "2026-12-09 08:00:00+00:00",
+        "params": {
+          "rsi_max": 35.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": -0.2885562805479071,
+        "oos_trades": 1,
+        "oos_expectancy_R": -0.4121599010389707,
+        "oos_net_profit": -0.4458591883935128
+      }
+    ],
+    "monte_carlo_dd": {
+      "p50": 1.36,
+      "p95": 2.5,
+      "p99": 2.95,
+      "prob_loss_pct": 86.43
+    },
+    "random_baseline": {
+      "percentile": 82.7,
+      "random_mean_pct": -0.659,
+      "strategy_pct": 0.231
+    },
+    "sensitivity_positive_pct": 88.9,
+    "buy_and_hold_pct": -16.2,
+    "passes_paper_criteria": false
+  },
+  {
+    "exchange": "bitvavo",
+    "symbol": "BTC/EUR",
+    "strategy": "breakout",
+    "period": "2021-10-28 a 2026-12-09",
+    "full": {
+      "trades": 53,
+      "net_profit": 12.0717,
+      "net_return_pct": 2.4143,
+      "cagr_pct": 0.4124,
+      "sharpe": 0.2978,
+      "sortino": 0.1313,
+      "max_drawdown_pct": 2.533,
+      "profit_factor": 1.3295,
+      "win_rate_pct": 28.3019,
+      "expectancy_eur": 0.2278,
+      "expectancy_R": 0.1587,
+      "avg_trade_pct": 0.2033,
+      "total_costs": 12.9017,
+      "exposure_pct": 6.7128,
+      "years": 5.796
+    },
+    "full_spread_slippage_eur": 3.87,
+    "full_kraken_net_profit": -23.97,
+    "oos": {
+      "trades": 35,
+      "net_profit": -1.42,
+      "expectancy_R": -0.018,
+      "profit_factor": 0.95,
+      "sharpe_trades": -0.05,
+      "compounded_return_pct": -0.29
+    },
+    "walk_forward_windows": [
+      {
+        "test_start": "2023-10-28 12:00:00+00:00",
+        "test_end": "2024-04-28 12:00:00+00:00",
+        "params": {
+          "squeeze_pct": 25.0,
+          "range_n": 15,
+          "trail_atr": 3.0
+        },
+        "train_expectancy_R": 0.07168675282879604,
+        "oos_trades": 9,
+        "oos_expectancy_R": 0.2936128214701597,
+        "oos_net_profit": 3.986121201957701
+      },
+      {
+        "test_start": "2024-04-28 12:00:00+00:00",
+        "test_end": "2024-10-28 12:00:00+00:00",
+        "params": {
+          "squeeze_pct": 25.0,
+          "range_n": 15,
+          "trail_atr": 3.0
+        },
+        "train_expectancy_R": 0.16407852322592167,
+        "oos_trades": 7,
+        "oos_expectancy_R": -0.1390093743016215,
+        "oos_net_profit": -1.5282765659991924
+      },
+      {
+        "test_start": "2024-10-28 12:00:00+00:00",
+        "test_end": "2025-04-28 12:00:00+00:00",
+        "params": {
+          "squeeze_pct": 25.0,
+          "range_n": 15,
+          "trail_atr": 3.0
+        },
+        "train_expectancy_R": 0.06984293954037255,
+        "oos_trades": 6,
+        "oos_expectancy_R": 0.24298052745960952,
+        "oos_net_profit": 2.1170129775140367
+      },
+      {
+        "test_start": "2025-04-28 12:00:00+00:00",
+        "test_end": "2025-10-28 12:00:00+00:00",
+        "params": {
+          "squeeze_pct": 25.0,
+          "range_n": 15,
+          "trail_atr": 3.0
+        },
+        "train_expectancy_R": 0.07323180581046582,
+        "oos_trades": 10,
+        "oos_expectancy_R": -0.18869585554958343,
+        "oos_net_profit": -3.004031832156386
+      },
+      {
+        "test_start": "2025-10-28 12:00:00+00:00",
+        "test_end": "2026-04-28 12:00:00+00:00",
+        "params": {
+          "squeeze_pct": 15.0,
+          "range_n": 30,
+          "trail_atr": 3.0
+        },
+        "train_expectancy_R": 0.29352553246554214,
+        "oos_trades": 2,
+        "oos_expectancy_R": -0.7285111926784777,
+        "oos_net_profit": -2.350002423613887
+      },
+      {
+        "test_start": "2026-04-28 12:00:00+00:00",
+        "test_end": "2026-10-28 12:00:00+00:00",
+        "params": {
+          "squeeze_pct": 15.0,
+          "range_n": 30,
+          "trail_atr": 2.0
+        },
+        "train_expectancy_R": 0.0847983465173546,
+        "oos_trades": 1,
+        "oos_expectancy_R": -0.4287808124717385,
+        "oos_net_profit": -0.6419790180655696
+      },
+      {
+        "test_start": "2026-10-28 12:00:00+00:00",
+        "test_end": "2026-12-09 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 15.0,
+          "range_n": 15,
+          "trail_atr": 3.0
+        },
+        "train_expectancy_R": 0.44285867901223347,
+        "oos_trades": 0,
+        "oos_expectancy_R": 0.0,
+        "oos_net_profit": 0.0
+      }
+    ],
+    "monte_carlo_dd": {
+      "p50": 2.69,
+      "p95": 5.06,
+      "p99": 6.08,
+      "prob_loss_pct": 56.44
+    },
+    "random_baseline": {
+      "percentile": 87.25,
+      "random_mean_pct": -0.526,
+      "strategy_pct": 0.205
+    },
+    "sensitivity_positive_pct": 100.0,
+    "buy_and_hold_pct": -16.2,
+    "passes_paper_criteria": false
+  },
+  {
+    "exchange": "bitvavo",
+    "symbol": "ETH/EUR",
+    "strategy": "trend",
+    "period": "2019-12-08 a 2026-12-09",
+    "full": {
+      "trades": 49,
+      "net_profit": -3.3733,
+      "net_return_pct": -0.6747,
+      "cagr_pct": -0.088,
+      "sharpe": -0.0536,
+      "sortino": -0.0197,
+      "max_drawdown_pct": 3.1285,
+      "profit_factor": 0.9237,
+      "win_rate_pct": 28.5714,
+      "expectancy_eur": -0.0688,
+      "expectancy_R": -0.0231,
+      "avg_trade_pct": -0.5181,
+      "total_costs": 10.2296,
+      "exposure_pct": 6.0423,
+      "years": 7.6879
+    },
+    "full_spread_slippage_eur": 3.07,
+    "full_kraken_net_profit": -23.54,
+    "oos": {
+      "trades": 47,
+      "net_profit": -11.46,
+      "expectancy_R": -0.099,
+      "profit_factor": 0.74,
+      "sharpe_trades": -0.27,
+      "compounded_return_pct": -2.29
+    },
+    "walk_forward_windows": [
+      {
+        "test_start": "2021-12-07 08:00:00+00:00",
+        "test_end": "2022-06-07 08:00:00+00:00",
+        "params": {
+          "breakout_n": 10,
+          "stop_atr": 3.5,
+          "trail_atr": 3.5
+        },
+        "train_expectancy_R": -0.02419648226289288,
+        "oos_trades": 10,
+        "oos_expectancy_R": -0.27934820864032583,
+        "oos_net_profit": -6.6516127801154425
+      },
+      {
+        "test_start": "2022-06-07 08:00:00+00:00",
+        "test_end": "2022-12-07 08:00:00+00:00",
+        "params": {
+          "breakout_n": 20,
+          "stop_atr": 3.5,
+          "trail_atr": 3.5
+        },
+        "train_expectancy_R": -0.11696153651610329,
+        "oos_trades": 0,
+        "oos_expectancy_R": 0.0,
+        "oos_net_profit": 0.0
+      },
+      {
+        "test_start": "2022-12-07 08:00:00+00:00",
+        "test_end": "2023-06-07 08:00:00+00:00",
+        "params": {
+          "breakout_n": 20,
+          "stop_atr": 3.5,
+          "trail_atr": 3.5
+        },
+        "train_expectancy_R": -0.11696153651610329,
+        "oos_trades": 0,
+        "oos_expectancy_R": 0.0,
+        "oos_net_profit": 0.0
+      },
+      {
+        "test_start": "2023-06-07 08:00:00+00:00",
+        "test_end": "2023-12-07 08:00:00+00:00",
+        "params": {
+          "breakout_n": 20,
+          "stop_atr": 3.5,
+          "trail_atr": 3.5
+        },
+        "train_expectancy_R": -0.09341887714384906,
+        "oos_trades": 6,
+        "oos_expectancy_R": 0.18971057891781232,
+        "oos_net_profit": 2.5972617626806027
+      },
+      {
+        "test_start": "2023-12-07 08:00:00+00:00",
+        "test_end": "2024-06-07 08:00:00+00:00",
+        "params": {
+          "breakout_n": 20,
+          "stop_atr": 2.5,
+          "trail_atr": 2.5
+        },
+        "train_expectancy_R": 0.2303989028862763,
+        "oos_trades": 11,
+        "oos_expectancy_R": 0.19741641179561628,
+        "oos_net_profit": 4.6689435142667435
+      },
+      {
+        "test_start": "2024-06-07 08:00:00+00:00",
+        "test_end": "2024-12-07 08:00:00+00:00",
+        "params": {
+          "breakout_n": 20,
+          "stop_atr": 2.5,
+          "trail_atr": 2.5
+        },
+        "train_expectancy_R": 0.41408911882900895,
+        "oos_trades": 7,
+        "oos_expectancy_R": -0.22120041306650928,
+        "oos_net_profit": -3.6397935820995713
+      },
+      {
+        "test_start": "2024-12-07 08:00:00+00:00",
+        "test_end": "2025-06-07 08:00:00+00:00",
+        "params": {
+          "breakout_n": 20,
+          "stop_atr": 2.5,
+          "trail_atr": 3.5
+        },
+        "train_expectancy_R": 0.5714938419968463,
+        "oos_trades": 3,
+        "oos_expectancy_R": -0.3331473272160697,
+        "oos_net_profit": -2.355199629823801
+      },
+      {
+        "test_start": "2025-06-07 08:00:00+00:00",
+        "test_end": "2025-12-07 08:00:00+00:00",
+        "params": {
+          "breakout_n": 20,
+          "stop_atr": 2.5,
+          "trail_atr": 3.5
+        },
+        "train_expectancy_R": 0.39072057753381084,
+        "oos_trades": 6,
+        "oos_expectancy_R": 0.05497088771421351,
+        "oos_net_profit": 0.6705961516382786
+      },
+      {
+        "test_start": "2025-12-07 08:00:00+00:00",
+        "test_end": "2026-06-07 08:00:00+00:00",
+        "params": {
+          "breakout_n": 40,
+          "stop_atr": 2.5,
+          "trail_atr": 3.5
+        },
+        "train_expectancy_R": 0.3828223875545591,
+        "oos_trades": 0,
+        "oos_expectancy_R": 0.0,
+        "oos_net_profit": 0.0
+      },
+      {
+        "test_start": "2026-06-07 08:00:00+00:00",
+        "test_end": "2026-12-07 08:00:00+00:00",
+        "params": {
+          "breakout_n": 40,
+          "stop_atr": 2.5,
+          "trail_atr": 3.5
+        },
+        "train_expectancy_R": 0.31175681900750607,
+        "oos_trades": 4,
+        "oos_expectancy_R": -0.7369789784756205,
+        "oos_net_profit": -6.745834566399026
+      },
+      {
+        "test_start": "2026-12-07 08:00:00+00:00",
+        "test_end": "2026-12-09 08:00:00+00:00",
+        "params": {
+          "breakout_n": 20,
+          "stop_atr": 3.5,
+          "trail_atr": 2.5
+        },
+        "train_expectancy_R": -0.06409988066690027,
+        "oos_trades": 0,
+        "oos_expectancy_R": 0.0,
+        "oos_net_profit": 0.0
+      }
+    ],
+    "monte_carlo_dd": {
+      "p50": 4.82,
+      "p95": 8.39,
+      "p99": 9.82,
+      "prob_loss_pct": 74.17
+    },
+    "random_baseline": {
+      "percentile": 35.35,
+      "random_mean_pct": -0.079,
+      "strategy_pct": -0.518
+    },
+    "sensitivity_positive_pct": 16.7,
+    "buy_and_hold_pct": 1094.2,
+    "passes_paper_criteria": false
+  },
+  {
+    "exchange": "bitvavo",
+    "symbol": "ETH/EUR",
+    "strategy": "mean_reversion",
+    "period": "2019-12-08 a 2026-12-09",
+    "full": {
+      "trades": 4,
+      "net_profit": 2.2247,
+      "net_return_pct": 0.4449,
+      "cagr_pct": 0.0578,
+      "sharpe": 0.2455,
+      "sortino": 0.0221,
+      "max_drawdown_pct": 0.2842,
+      "profit_factor": 2.3625,
+      "win_rate_pct": 50.0,
+      "expectancy_eur": 0.5562,
+      "expectancy_R": 0.5503,
+      "avg_trade_pct": 0.7956,
+      "total_costs": 1.3459,
+      "exposure_pct": 0.1365,
+      "years": 7.6879
+    },
+    "full_spread_slippage_eur": 0.4,
+    "full_kraken_net_profit": -0.59,
+    "oos": {
+      "trades": 6,
+      "net_profit": 0.81,
+      "expectancy_R": 0.134,
+      "profit_factor": 1.36,
+      "sharpe_trades": 0.14,
+      "compounded_return_pct": 0.16
+    },
+    "walk_forward_windows": [
+      {
+        "test_start": "2021-12-07 08:00:00+00:00",
+        "test_end": "2022-06-07 08:00:00+00:00",
+        "params": null,
+        "note": "sin combinación con operaciones suficientes"
+      },
+      {
+        "test_start": "2022-06-07 08:00:00+00:00",
+        "test_end": "2022-12-07 08:00:00+00:00",
+        "params": null,
+        "note": "sin combinación con operaciones suficientes"
+      },
+      {
+        "test_start": "2022-12-07 08:00:00+00:00",
+        "test_end": "2023-06-07 08:00:00+00:00",
+        "params": null,
+        "note": "sin combinación con operaciones suficientes"
+      },
+      {
+        "test_start": "2023-06-07 08:00:00+00:00",
+        "test_end": "2023-12-07 08:00:00+00:00",
+        "params": {
+          "rsi_max": 35.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": 0.10336148672301412,
+        "oos_trades": 5,
+        "oos_expectancy_R": 0.13819144497434133,
+        "oos_net_profit": 0.6739419705297678
+      },
+      {
+        "test_start": "2023-12-07 08:00:00+00:00",
+        "test_end": "2024-06-07 08:00:00+00:00",
+        "params": {
+          "rsi_max": 35.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": 0.17668418933091176,
+        "oos_trades": 1,
+        "oos_expectancy_R": 0.11567292271996482,
+        "oos_net_profit": 0.1313780924023149
+      },
+      {
+        "test_start": "2024-06-07 08:00:00+00:00",
+        "test_end": "2024-12-07 08:00:00+00:00",
+        "params": {
+          "rsi_max": 35.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": 0.023169038148209076,
+        "oos_trades": 0,
+        "oos_expectancy_R": 0.0,
+        "oos_net_profit": 0.0
+      },
+      {
+        "test_start": "2024-12-07 08:00:00+00:00",
+        "test_end": "2025-06-07 08:00:00+00:00",
+        "params": {
+          "rsi_max": 35.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": 0.12755481583947434,
+        "oos_trades": 0,
+        "oos_expectancy_R": 0.0,
+        "oos_net_profit": 0.0
+      },
+      {
+        "test_start": "2025-06-07 08:00:00+00:00",
+        "test_end": "2025-12-07 08:00:00+00:00",
+        "params": null,
+        "note": "sin combinación con operaciones suficientes"
+      },
+      {
+        "test_start": "2025-12-07 08:00:00+00:00",
+        "test_end": "2026-06-07 08:00:00+00:00",
+        "params": null,
+        "note": "sin combinación con operaciones suficientes"
+      },
+      {
+        "test_start": "2026-06-07 08:00:00+00:00",
+        "test_end": "2026-12-07 08:00:00+00:00",
+        "params": null,
+        "note": "sin combinación con operaciones suficientes"
+      },
+      {
+        "test_start": "2026-12-07 08:00:00+00:00",
+        "test_end": "2026-12-09 08:00:00+00:00",
+        "params": null,
+        "note": "sin combinación con operaciones suficientes"
+      }
+    ],
+    "monte_carlo_dd": {
+      "p50": 0.43,
+      "p95": 1.04,
+      "p99": 1.34,
+      "prob_loss_pct": 38.17
+    },
+    "random_baseline": {
+      "percentile": 76.6,
+      "random_mean_pct": -0.493,
+      "strategy_pct": 0.799
+    },
+    "sensitivity_positive_pct": 83.3,
+    "buy_and_hold_pct": 1094.2,
+    "passes_paper_criteria": false
+  },
+  {
+    "exchange": "bitvavo",
+    "symbol": "ETH/EUR",
+    "strategy": "breakout",
+    "period": "2019-12-08 a 2026-12-09",
+    "full": {
+      "trades": 42,
+      "net_profit": -13.3856,
+      "net_return_pct": -2.6771,
+      "cagr_pct": -0.3523,
+      "sharpe": -0.5322,
+      "sortino": -0.1339,
+      "max_drawdown_pct": 2.8096,
+      "profit_factor": 0.5323,
+      "win_rate_pct": 19.0476,
+      "expectancy_eur": -0.3187,
+      "expectancy_R": -0.1976,
+      "avg_trade_pct": -0.9268,
+      "total_costs": 7.7109,
+      "exposure_pct": 2.7362,
+      "years": 7.6879
+    },
+    "full_spread_slippage_eur": 2.31,
+    "full_kraken_net_profit": -25.08,
+    "oos": {
+      "trades": 34,
+      "net_profit": -11.45,
+      "expectancy_R": -0.208,
+      "profit_factor": 0.48,
+      "sharpe_trades": -0.75,
+      "compounded_return_pct": -2.27
+    },
+    "walk_forward_windows": [
+      {
+        "test_start": "2021-12-07 08:00:00+00:00",
+        "test_end": "2022-06-07 08:00:00+00:00",
+        "params": null,
+        "note": "sin combinación con operaciones suficientes"
+      },
+      {
+        "test_start": "2022-06-07 08:00:00+00:00",
+        "test_end": "2022-12-07 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 25.0,
+          "range_n": 15,
+          "trail_atr": 2.0
+        },
+        "train_expectancy_R": -0.204354458061995,
+        "oos_trades": 0,
+        "oos_expectancy_R": 0.0,
+        "oos_net_profit": 0.0
+      },
+      {
+        "test_start": "2022-12-07 08:00:00+00:00",
+        "test_end": "2023-06-07 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 25.0,
+          "range_n": 15,
+          "trail_atr": 2.0
+        },
+        "train_expectancy_R": -0.204354458061995,
+        "oos_trades": 2,
+        "oos_expectancy_R": -0.6317409176091076,
+        "oos_net_profit": -1.9939986169041504
+      },
+      {
+        "test_start": "2023-06-07 08:00:00+00:00",
+        "test_end": "2023-12-07 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 25.0,
+          "range_n": 30,
+          "trail_atr": 2.0
+        },
+        "train_expectancy_R": -0.26729620600820936,
+        "oos_trades": 5,
+        "oos_expectancy_R": -0.05274752666862721,
+        "oos_net_profit": -0.3847406435750713
+      },
+      {
+        "test_start": "2023-12-07 08:00:00+00:00",
+        "test_end": "2024-06-07 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 25.0,
+          "range_n": 15,
+          "trail_atr": 2.0
+        },
+        "train_expectancy_R": 0.1134240026326217,
+        "oos_trades": 14,
+        "oos_expectancy_R": -0.12421133819011534,
+        "oos_net_profit": -2.850937779011133
+      },
+      {
+        "test_start": "2024-06-07 08:00:00+00:00",
+        "test_end": "2024-12-07 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 15.0,
+          "range_n": 30,
+          "trail_atr": 3.0
+        },
+        "train_expectancy_R": 0.28288039746246324,
+        "oos_trades": 2,
+        "oos_expectancy_R": -0.39725444124665776,
+        "oos_net_profit": -1.3213541003693194
+      },
+      {
+        "test_start": "2024-12-07 08:00:00+00:00",
+        "test_end": "2025-06-07 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 15.0,
+          "range_n": 30,
+          "trail_atr": 3.0
+        },
+        "train_expectancy_R": 0.1782442684302908,
+        "oos_trades": 2,
+        "oos_expectancy_R": -0.04245182831324382,
+        "oos_net_profit": -0.14937487595716448
+      },
+      {
+        "test_start": "2025-06-07 08:00:00+00:00",
+        "test_end": "2025-12-07 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 15.0,
+          "range_n": 30,
+          "trail_atr": 3.0
+        },
+        "train_expectancy_R": 0.24562600756574543,
+        "oos_trades": 3,
+        "oos_expectancy_R": 0.47140249646275006,
+        "oos_net_profit": 2.34545814387792
+      },
+      {
+        "test_start": "2025-12-07 08:00:00+00:00",
+        "test_end": "2026-06-07 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 25.0,
+          "range_n": 30,
+          "trail_atr": 3.0
+        },
+        "train_expectancy_R": 0.8967045279976655,
+        "oos_trades": 2,
+        "oos_expectancy_R": -0.7999877763993655,
+        "oos_net_profit": -2.6299688715646425
+      },
+      {
+        "test_start": "2026-06-07 08:00:00+00:00",
+        "test_end": "2026-12-07 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 25.0,
+          "range_n": 30,
+          "trail_atr": 3.0
+        },
+        "train_expectancy_R": 0.5963609510236261,
+        "oos_trades": 4,
+        "oos_expectancy_R": -0.6872851698134891,
+        "oos_net_profit": -4.469671167123465
+      },
+      {
+        "test_start": "2026-12-07 08:00:00+00:00",
+        "test_end": "2026-12-09 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 25.0,
+          "range_n": 30,
+          "trail_atr": 3.0
+        },
+        "train_expectancy_R": 0.4050137409312727,
+        "oos_trades": 0,
+        "oos_expectancy_R": 0.0,
+        "oos_net_profit": 0.0
+      }
+    ],
+    "monte_carlo_dd": {
+      "p50": 3.02,
+      "p95": 4.78,
+      "p99": 5.48,
+      "prob_loss_pct": 94.56
+    },
+    "random_baseline": {
+      "percentile": 24.2,
+      "random_mean_pct": -0.359,
+      "strategy_pct": -0.928
+    },
+    "sensitivity_positive_pct": 0.0,
+    "buy_and_hold_pct": 1094.2,
+    "passes_paper_criteria": false
+  },
+  {
+    "exchange": "binance",
+    "symbol": "BTC/EUR",
+    "strategy": "trend",
+    "period": "2020-09-09 a 2026-11-30",
+    "full": {
+      "trades": 75,
+      "net_profit": 30.4993,
+      "net_return_pct": 6.0999,
+      "cagr_pct": 0.8609,
+      "sharpe": 0.411,
+      "sortino": 0.195,
+      "max_drawdown_pct": 3.5,
+      "profit_factor": 1.4207,
+      "win_rate_pct": 32.0,
+      "expectancy_eur": 0.4067,
+      "expectancy_R": 0.1804,
+      "avg_trade_pct": 0.3873,
+      "total_costs": 20.1127,
+      "exposure_pct": 11.3004,
+      "years": 6.9076
+    },
+    "full_spread_slippage_eur": 6.03,
+    "full_kraken_net_profit": -5.18,
+    "oos": {
+      "trades": 39,
+      "net_profit": 4.76,
+      "expectancy_R": 0.05,
+      "profit_factor": 1.11,
+      "sharpe_trades": 0.1,
+      "compounded_return_pct": 0.75
+    },
+    "walk_forward_windows": [
+      {
+        "test_start": "2022-09-09 08:00:00+00:00",
+        "test_end": "2023-03-09 08:00:00+00:00",
+        "params": {
+          "breakout_n": 40,
+          "stop_atr": 2.5,
+          "trail_atr": 3.5
+        },
+        "train_expectancy_R": 1.0102621833989762,
+        "oos_trades": 0,
+        "oos_expectancy_R": 0.0,
+        "oos_net_profit": 0.0
+      },
+      {
+        "test_start": "2023-03-09 08:00:00+00:00",
+        "test_end": "2023-09-09 08:00:00+00:00",
+        "params": {
+          "breakout_n": 40,
+          "stop_atr": 2.5,
+          "trail_atr": 3.5
+        },
+        "train_expectancy_R": 0.01412865818323588,
+        "oos_trades": 5,
+        "oos_expectancy_R": -0.7248028938902892,
+        "oos_net_profit": -8.267975361024355
+      },
+      {
+        "test_start": "2023-09-09 08:00:00+00:00",
+        "test_end": "2024-03-09 08:00:00+00:00",
+        "params": {
+          "breakout_n": 20,
+          "stop_atr": 2.5,
+          "trail_atr": 2.5
+        },
+        "train_expectancy_R": 0.039411201805795444,
+        "oos_trades": 7,
+        "oos_expectancy_R": 1.8773127823323172,
+        "oos_net_profit": 29.89952555275636
+      },
+      {
+        "test_start": "2024-03-09 08:00:00+00:00",
+        "test_end": "2024-09-09 08:00:00+00:00",
+        "params": {
+          "breakout_n": 20,
+          "stop_atr": 2.5,
+          "trail_atr": 2.5
+        },
+        "train_expectancy_R": 0.9797270814333484,
+        "oos_trades": 6,
+        "oos_expectancy_R": -0.1756215469562775,
+        "oos_net_profit": -2.43302290559825
+      },
+      {
+        "test_start": "2024-09-09 08:00:00+00:00",
+        "test_end": "2025-03-09 08:00:00+00:00",
+        "params": {
+          "breakout_n": 20,
+          "stop_atr": 2.5,
+          "trail_atr": 2.5
+        },
+        "train_expectancy_R": 0.6496274733220269,
+        "oos_trades": 9,
+        "oos_expectancy_R": -0.08695424209436448,
+        "oos_net_profit": -1.6255639342274435
+      },
+      {
+        "test_start": "2025-03-09 08:00:00+00:00",
+        "test_end": "2025-09-09 08:00:00+00:00",
+        "params": {
+          "breakout_n": 20,
+          "stop_atr": 2.5,
+          "trail_atr": 3.5
+        },
+        "train_expectancy_R": 0.49842242750673055,
+        "oos_trades": 7,
+        "oos_expectancy_R": -0.4244744054865746,
+        "oos_net_profit": -6.606151819843774
+      },
+      {
+        "test_start": "2025-09-09 08:00:00+00:00",
+        "test_end": "2026-03-09 08:00:00+00:00",
+        "params": {
+          "breakout_n": 20,
+          "stop_atr": 2.5,
+          "trail_atr": 3.5
+        },
+        "train_expectancy_R": 0.4009186316004662,
+        "oos_trades": 3,
+        "oos_expectancy_R": -0.9011645585967889,
+        "oos_net_profit": -6.069897529072364
+      },
+      {
+        "test_start": "2026-03-09 08:00:00+00:00",
+        "test_end": "2026-09-09 08:00:00+00:00",
+        "params": {
+          "breakout_n": 40,
+          "stop_atr": 2.5,
+          "trail_atr": 3.5
+        },
+        "train_expectancy_R": 0.06664174271461698,
+        "oos_trades": 0,
+        "oos_expectancy_R": 0.0,
+        "oos_net_profit": 0.0
+      },
+      {
+        "test_start": "2026-09-09 08:00:00+00:00",
+        "test_end": "2026-11-30 20:00:00+00:00",
+        "params": {
+          "breakout_n": 40,
+          "stop_atr": 2.5,
+          "trail_atr": 3.5
+        },
+        "train_expectancy_R": 0.18082728761044176,
+        "oos_trades": 2,
+        "oos_expectancy_R": -0.03431844544841156,
+        "oos_net_profit": -0.13573452921627904
+      }
+    ],
+    "monte_carlo_dd": {
+      "p50": 4.05,
+      "p95": 7.77,
+      "p99": 9.48,
+      "prob_loss_pct": 45.39
+    },
+    "random_baseline": {
+      "percentile": 79.25,
+      "random_mean_pct": -0.177,
+      "strategy_pct": 0.39
+    },
+    "sensitivity_positive_pct": 100.0,
+    "buy_and_hold_pct": 508.0,
+    "passes_paper_criteria": false
+  },
+  {
+    "exchange": "binance",
+    "symbol": "BTC/EUR",
+    "strategy": "mean_reversion",
+    "period": "2020-09-09 a 2026-11-30",
+    "full": {
+      "trades": 7,
+      "net_profit": -0.9626,
+      "net_return_pct": -0.1925,
+      "cagr_pct": -0.0279,
+      "sharpe": -0.0983,
+      "sortino": -0.0067,
+      "max_drawdown_pct": 0.7102,
+      "profit_factor": 0.8281,
+      "win_rate_pct": 42.8571,
+      "expectancy_eur": -0.1375,
+      "expectancy_R": -0.1324,
+      "avg_trade_pct": -0.2556,
+      "total_costs": 2.1545,
+      "exposure_pct": 0.1453,
+      "years": 6.9076
+    },
+    "full_spread_slippage_eur": 0.65,
+    "full_kraken_net_profit": -4.43,
+    "oos": {
+      "trades": 25,
+      "net_profit": -1.67,
+      "expectancy_R": -0.07,
+      "profit_factor": 0.89,
+      "sharpe_trades": -0.14,
+      "compounded_return_pct": -0.34
+    },
+    "walk_forward_windows": [
+      {
+        "test_start": "2022-09-09 08:00:00+00:00",
+        "test_end": "2023-03-09 08:00:00+00:00",
+        "params": {
+          "rsi_max": 35.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": -0.21840992957590755,
+        "oos_trades": 1,
+        "oos_expectancy_R": -0.31783571140347894,
+        "oos_net_profit": -0.32840165662815934
+      },
+      {
+        "test_start": "2023-03-09 08:00:00+00:00",
+        "test_end": "2023-09-09 08:00:00+00:00",
+        "params": {
+          "rsi_max": 35.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": -0.29839688667183695,
+        "oos_trades": 8,
+        "oos_expectancy_R": -0.2418576953798004,
+        "oos_net_profit": -1.8493106280267853
+      },
+      {
+        "test_start": "2023-09-09 08:00:00+00:00",
+        "test_end": "2024-03-09 08:00:00+00:00",
+        "params": {
+          "rsi_max": 30.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": -0.43173888958417067,
+        "oos_trades": 4,
+        "oos_expectancy_R": 0.41212915002767125,
+        "oos_net_profit": 1.633623624021027
+      },
+      {
+        "test_start": "2024-03-09 08:00:00+00:00",
+        "test_end": "2024-09-09 08:00:00+00:00",
+        "params": {
+          "rsi_max": 30.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": -0.17208718508821932,
+        "oos_trades": 1,
+        "oos_expectancy_R": 1.667127221610769,
+        "oos_net_profit": 1.7237379043993428
+      },
+      {
+        "test_start": "2024-09-09 08:00:00+00:00",
+        "test_end": "2025-03-09 08:00:00+00:00",
+        "params": {
+          "rsi_max": 30.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": 0.2863828054607144,
+        "oos_trades": 1,
+        "oos_expectancy_R": 1.3557027705837732,
+        "oos_net_profit": 1.4975592403555993
+      },
+      {
+        "test_start": "2025-03-09 08:00:00+00:00",
+        "test_end": "2025-09-09 08:00:00+00:00",
+        "params": {
+          "rsi_max": 30.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": 0.5585784450521931,
+        "oos_trades": 0,
+        "oos_expectancy_R": 0.0,
+        "oos_net_profit": 0.0
+      },
+      {
+        "test_start": "2025-09-09 08:00:00+00:00",
+        "test_end": "2026-03-09 08:00:00+00:00",
+        "params": {
+          "rsi_max": 35.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": 0.041619589406944345,
+        "oos_trades": 4,
+        "oos_expectancy_R": -0.8257569825758406,
+        "oos_net_profit": -3.3705342496119783
+      },
+      {
+        "test_start": "2026-03-09 08:00:00+00:00",
+        "test_end": "2026-09-09 08:00:00+00:00",
+        "params": {
+          "rsi_max": 35.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": -0.14349117367497155,
+        "oos_trades": 3,
+        "oos_expectancy_R": 0.15909820042347764,
+        "oos_net_profit": 0.47448418760086497
+      },
+      {
+        "test_start": "2026-09-09 08:00:00+00:00",
+        "test_end": "2026-11-30 20:00:00+00:00",
+        "params": {
+          "rsi_max": 35.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": -0.25056593908280833,
+        "oos_trades": 3,
+        "oos_expectancy_R": -0.44847079084221897,
+        "oos_net_profit": -1.4528581821051034
+      }
+    ],
+    "monte_carlo_dd": {
+      "p50": 1.63,
+      "p95": 3.33,
+      "p99": 4.15,
+      "prob_loss_pct": 62.0
+    },
+    "random_baseline": {
+      "percentile": 67.05,
+      "random_mean_pct": -0.56,
+      "strategy_pct": -0.255
+    },
+    "sensitivity_positive_pct": 11.1,
+    "buy_and_hold_pct": 508.0,
+    "passes_paper_criteria": false
+  },
+  {
+    "exchange": "binance",
+    "symbol": "BTC/EUR",
+    "strategy": "breakout",
+    "period": "2020-09-09 a 2026-11-30",
+    "full": {
+      "trades": 62,
+      "net_profit": 36.7679,
+      "net_return_pct": 7.3536,
+      "cagr_pct": 1.0325,
+      "sharpe": 0.6513,
+      "sortino": 0.3044,
+      "max_drawdown_pct": 2.2599,
+      "profit_factor": 1.9169,
+      "win_rate_pct": 27.4194,
+      "expectancy_eur": 0.593,
+      "expectancy_R": 0.3947,
+      "avg_trade_pct": 0.7034,
+      "total_costs": 14.9948,
+      "exposure_pct": 7.3443,
+      "years": 6.9076
+    },
+    "full_spread_slippage_eur": 4.5,
+    "full_kraken_net_profit": 0.66,
+    "oos": {
+      "trades": 33,
+      "net_profit": 23.79,
+      "expectancy_R": 0.509,
+      "profit_factor": 2.08,
+      "sharpe_trades": 0.39,
+      "compounded_return_pct": 4.69
+    },
+    "walk_forward_windows": [
+      {
+        "test_start": "2022-09-09 08:00:00+00:00",
+        "test_end": "2023-03-09 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 15.0,
+          "range_n": 30,
+          "trail_atr": 3.0
+        },
+        "train_expectancy_R": 0.9391094763686573,
+        "oos_trades": 2,
+        "oos_expectancy_R": 9.733271070092853,
+        "oos_net_profit": 28.12979008503578
+      },
+      {
+        "test_start": "2023-03-09 08:00:00+00:00",
+        "test_end": "2023-09-09 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 15.0,
+          "range_n": 30,
+          "trail_atr": 3.0
+        },
+        "train_expectancy_R": 2.1090659035757082,
+        "oos_trades": 3,
+        "oos_expectancy_R": -0.36053263581481226,
+        "oos_net_profit": -1.6974217819338264
+      },
+      {
+        "test_start": "2023-09-09 08:00:00+00:00",
+        "test_end": "2024-03-09 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 15.0,
+          "range_n": 30,
+          "trail_atr": 3.0
+        },
+        "train_expectancy_R": 1.900798237278677,
+        "oos_trades": 7,
+        "oos_expectancy_R": 0.6203132026159478,
+        "oos_net_profit": 6.903282900364843
+      },
+      {
+        "test_start": "2024-03-09 08:00:00+00:00",
+        "test_end": "2024-09-09 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 15.0,
+          "range_n": 15,
+          "trail_atr": 3.0
+        },
+        "train_expectancy_R": 1.3461608040808934,
+        "oos_trades": 4,
+        "oos_expectancy_R": -0.5625620975814215,
+        "oos_net_profit": -3.6107571914309915
+      },
+      {
+        "test_start": "2024-09-09 08:00:00+00:00",
+        "test_end": "2025-03-09 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 15.0,
+          "range_n": 15,
+          "trail_atr": 3.0
+        },
+        "train_expectancy_R": 1.3429091821116625,
+        "oos_trades": 5,
+        "oos_expectancy_R": -0.5463958130429324,
+        "oos_net_profit": -4.377951533504529
+      },
+      {
+        "test_start": "2025-03-09 08:00:00+00:00",
+        "test_end": "2025-09-09 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 15.0,
+          "range_n": 15,
+          "trail_atr": 2.0
+        },
+        "train_expectancy_R": 0.04091182508254468,
+        "oos_trades": 7,
+        "oos_expectancy_R": 0.19375601748734056,
+        "oos_net_profit": 2.0599704888663837
+      },
+      {
+        "test_start": "2025-09-09 08:00:00+00:00",
+        "test_end": "2026-03-09 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 15.0,
+          "range_n": 15,
+          "trail_atr": 3.0
+        },
+        "train_expectancy_R": 0.3239610155791483,
+        "oos_trades": 1,
+        "oos_expectancy_R": -0.2527603308922187,
+        "oos_net_profit": -0.3940979326395677
+      },
+      {
+        "test_start": "2026-03-09 08:00:00+00:00",
+        "test_end": "2026-09-09 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 15.0,
+          "range_n": 30,
+          "trail_atr": 2.0
+        },
+        "train_expectancy_R": 0.04990470460038643,
+        "oos_trades": 3,
+        "oos_expectancy_R": -0.5408205653187579,
+        "oos_net_profit": -2.5591938626605497
+      },
+      {
+        "test_start": "2026-09-09 08:00:00+00:00",
+        "test_end": "2026-11-30 20:00:00+00:00",
+        "params": {
+          "squeeze_pct": 15.0,
+          "range_n": 15,
+          "trail_atr": 3.0
+        },
+        "train_expectancy_R": 0.40298418624526555,
+        "oos_trades": 1,
+        "oos_expectancy_R": -0.42645086646822183,
+        "oos_net_profit": -0.6685081952960559
+      }
+    ],
+    "monte_carlo_dd": {
+      "p50": 2.31,
+      "p95": 4.4,
+      "p99": 5.33,
+      "prob_loss_pct": 25.36
+    },
+    "random_baseline": {
+      "percentile": 92.85,
+      "random_mean_pct": -0.289,
+      "strategy_pct": 0.706
+    },
+    "sensitivity_positive_pct": 100.0,
+    "buy_and_hold_pct": 508.0,
+    "passes_paper_criteria": false
+  },
+  {
+    "exchange": "binance",
+    "symbol": "ETH/EUR",
+    "strategy": "trend",
+    "period": "2020-09-09 a 2026-11-30",
+    "full": {
+      "trades": 65,
+      "net_profit": 7.3939,
+      "net_return_pct": 1.4788,
+      "cagr_pct": 0.2127,
+      "sharpe": 0.1197,
+      "sortino": 0.0521,
+      "max_drawdown_pct": 3.8085,
+      "profit_factor": 1.1265,
+      "win_rate_pct": 32.3077,
+      "expectancy_eur": 0.1138,
+      "expectancy_R": 0.0528,
+      "avg_trade_pct": 0.1389,
+      "total_costs": 12.4967,
+      "exposure_pct": 8.87,
+      "years": 6.9076
+    },
+    "full_spread_slippage_eur": 3.75,
+    "full_kraken_net_profit": -15.66,
+    "oos": {
+      "trades": 34,
+      "net_profit": 2.17,
+      "expectancy_R": 0.03,
+      "profit_factor": 1.06,
+      "sharpe_trades": 0.07,
+      "compounded_return_pct": 0.41
+    },
+    "walk_forward_windows": [
+      {
+        "test_start": "2022-09-09 08:00:00+00:00",
+        "test_end": "2023-03-09 08:00:00+00:00",
+        "params": {
+          "breakout_n": 10,
+          "stop_atr": 2.5,
+          "trail_atr": 3.5
+        },
+        "train_expectancy_R": -0.02847141665022249,
+        "oos_trades": 0,
+        "oos_expectancy_R": 0.0,
+        "oos_net_profit": 0.0
+      },
+      {
+        "test_start": "2023-03-09 08:00:00+00:00",
+        "test_end": "2023-09-09 08:00:00+00:00",
+        "params": {
+          "breakout_n": 20,
+          "stop_atr": 3.5,
+          "trail_atr": 3.5
+        },
+        "train_expectancy_R": -0.12061847990299623,
+        "oos_trades": 1,
+        "oos_expectancy_R": 0.627062593240583,
+        "oos_net_profit": 1.4602532351102013
+      },
+      {
+        "test_start": "2023-09-09 08:00:00+00:00",
+        "test_end": "2024-03-09 08:00:00+00:00",
+        "params": {
+          "breakout_n": 20,
+          "stop_atr": 3.5,
+          "trail_atr": 2.5
+        },
+        "train_expectancy_R": -0.07024870745772675,
+        "oos_trades": 6,
+        "oos_expectancy_R": 0.5604467896378812,
+        "oos_net_profit": 7.861175554323211
+      },
+      {
+        "test_start": "2024-03-09 08:00:00+00:00",
+        "test_end": "2024-09-09 08:00:00+00:00",
+        "params": {
+          "breakout_n": 10,
+          "stop_atr": 2.5,
+          "trail_atr": 3.5
+        },
+        "train_expectancy_R": 0.23933427341008157,
+        "oos_trades": 9,
+        "oos_expectancy_R": 0.20549240281620276,
+        "oos_net_profit": 4.125260794723999
+      },
+      {
+        "test_start": "2024-09-09 08:00:00+00:00",
+        "test_end": "2025-03-09 08:00:00+00:00",
+        "params": {
+          "breakout_n": 40,
+          "stop_atr": 2.5,
+          "trail_atr": 2.5
+        },
+        "train_expectancy_R": 0.6967957680721902,
+        "oos_trades": 6,
+        "oos_expectancy_R": -0.3798495206053653,
+        "oos_net_profit": -5.37806884985622
+      },
+      {
+        "test_start": "2025-03-09 08:00:00+00:00",
+        "test_end": "2025-09-09 08:00:00+00:00",
+        "params": {
+          "breakout_n": 40,
+          "stop_atr": 2.5,
+          "trail_atr": 3.5
+        },
+        "train_expectancy_R": 0.6336117456009778,
+        "oos_trades": 4,
+        "oos_expectancy_R": 0.11486947881515819,
+        "oos_net_profit": 1.0193537059327582
+      },
+      {
+        "test_start": "2025-09-09 08:00:00+00:00",
+        "test_end": "2026-03-09 08:00:00+00:00",
+        "params": {
+          "breakout_n": 20,
+          "stop_atr": 2.5,
+          "trail_atr": 3.5
+        },
+        "train_expectancy_R": 0.4839899446839975,
+        "oos_trades": 2,
+        "oos_expectancy_R": -0.19536416929339903,
+        "oos_net_profit": -0.9300685868087157
+      },
+      {
+        "test_start": "2026-03-09 08:00:00+00:00",
+        "test_end": "2026-09-09 08:00:00+00:00",
+        "params": {
+          "breakout_n": 40,
+          "stop_atr": 2.5,
+          "trail_atr": 3.5
+        },
+        "train_expectancy_R": 0.3249324187506891,
+        "oos_trades": 0,
+        "oos_expectancy_R": 0.0,
+        "oos_net_profit": 0.0
+      },
+      {
+        "test_start": "2026-09-09 08:00:00+00:00",
+        "test_end": "2026-11-30 20:00:00+00:00",
+        "params": {
+          "breakout_n": 20,
+          "stop_atr": 2.5,
+          "trail_atr": 3.5
+        },
+        "train_expectancy_R": 0.28779453208706696,
+        "oos_trades": 6,
+        "oos_expectancy_R": -0.43408145406974014,
+        "oos_net_profit": -5.985559191801485
+      }
+    ],
+    "monte_carlo_dd": {
+      "p50": 3.11,
+      "p95": 6.04,
+      "p99": 7.39,
+      "prob_loss_pct": 47.52
+    },
+    "random_baseline": {
+      "percentile": 61.05,
+      "random_mean_pct": -0.116,
+      "strategy_pct": 0.141
+    },
+    "sensitivity_positive_pct": 100.0,
+    "buy_and_hold_pct": 405.7,
+    "passes_paper_criteria": false
+  },
+  {
+    "exchange": "binance",
+    "symbol": "ETH/EUR",
+    "strategy": "mean_reversion",
+    "period": "2020-09-09 a 2026-11-30",
+    "full": {
+      "trades": 3,
+      "net_profit": -2.8683,
+      "net_return_pct": -0.5737,
+      "cagr_pct": -0.0833,
+      "sharpe": -0.5557,
+      "sortino": -0.0222,
+      "max_drawdown_pct": 0.6555,
+      "profit_factor": 0.0,
+      "win_rate_pct": 0.0,
+      "expectancy_eur": -0.9561,
+      "expectancy_R": -0.8865,
+      "avg_trade_pct": -1.9896,
+      "total_costs": 0.7717,
+      "exposure_pct": 0.0793,
+      "years": 6.9076
+    },
+    "full_spread_slippage_eur": 0.23,
+    "full_kraken_net_profit": -3.71,
+    "oos": {
+      "trades": 9,
+      "net_profit": 2.03,
+      "expectancy_R": 0.221,
+      "profit_factor": 1.47,
+      "sharpe_trades": 0.26,
+      "compounded_return_pct": 0.41
+    },
+    "walk_forward_windows": [
+      {
+        "test_start": "2022-09-09 08:00:00+00:00",
+        "test_end": "2023-03-09 08:00:00+00:00",
+        "params": {
+          "rsi_max": 35.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": -0.20579111316258228,
+        "oos_trades": 0,
+        "oos_expectancy_R": 0.0,
+        "oos_net_profit": 0.0
+      },
+      {
+        "test_start": "2023-03-09 08:00:00+00:00",
+        "test_end": "2023-09-09 08:00:00+00:00",
+        "params": {
+          "rsi_max": 35.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": -0.17614332869268978,
+        "oos_trades": 7,
+        "oos_expectancy_R": 0.3121775135754651,
+        "oos_net_profit": 2.190979068174329
+      },
+      {
+        "test_start": "2023-09-09 08:00:00+00:00",
+        "test_end": "2024-03-09 08:00:00+00:00",
+        "params": {
+          "rsi_max": 35.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": 0.30111226870433505,
+        "oos_trades": 2,
+        "oos_expectancy_R": -0.09941900223926858,
+        "oos_net_profit": -0.15806678696122844
+      },
+      {
+        "test_start": "2024-03-09 08:00:00+00:00",
+        "test_end": "2024-09-09 08:00:00+00:00",
+        "params": {
+          "rsi_max": 35.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": 0.33568357569476276,
+        "oos_trades": 0,
+        "oos_expectancy_R": 0.0,
+        "oos_net_profit": 0.0
+      },
+      {
+        "test_start": "2024-09-09 08:00:00+00:00",
+        "test_end": "2025-03-09 08:00:00+00:00",
+        "params": {
+          "rsi_max": 35.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": 0.22071162117219098,
+        "oos_trades": 0,
+        "oos_expectancy_R": 0.0,
+        "oos_net_profit": 0.0
+      },
+      {
+        "test_start": "2025-03-09 08:00:00+00:00",
+        "test_end": "2025-09-09 08:00:00+00:00",
+        "params": {
+          "rsi_max": 35.0,
+          "z_max": -2.0,
+          "adx_max": 25.0
+        },
+        "train_expectancy_R": 0.22071162117219098,
+        "oos_trades": 0,
+        "oos_expectancy_R": 0.0,
+        "oos_net_profit": 0.0
+      },
+      {
+        "test_start": "2025-09-09 08:00:00+00:00",
+        "test_end": "2026-03-09 08:00:00+00:00",
+        "params": null,
+        "note": "sin combinación con operaciones suficientes"
+      },
+      {
+        "test_start": "2026-03-09 08:00:00+00:00",
+        "test_end": "2026-09-09 08:00:00+00:00",
+        "params": null,
+        "note": "sin combinación con operaciones suficientes"
+      },
+      {
+        "test_start": "2026-09-09 08:00:00+00:00",
+        "test_end": "2026-11-30 20:00:00+00:00",
+        "params": null,
+        "note": "sin combinación con operaciones suficientes"
+      }
+    ],
+    "monte_carlo_dd": {
+      "p50": 0.64,
+      "p95": 1.37,
+      "p99": 1.76,
+      "prob_loss_pct": 28.68
+    },
+    "random_baseline": {
+      "percentile": 19.3,
+      "random_mean_pct": -0.632,
+      "strategy_pct": -1.993
+    },
+    "sensitivity_positive_pct": 0.0,
+    "buy_and_hold_pct": 405.7,
+    "passes_paper_criteria": false
+  },
+  {
+    "exchange": "binance",
+    "symbol": "ETH/EUR",
+    "strategy": "breakout",
+    "period": "2020-09-09 a 2026-11-30",
+    "full": {
+      "trades": 49,
+      "net_profit": -14.9871,
+      "net_return_pct": -2.9974,
+      "cagr_pct": -0.4396,
+      "sharpe": -0.5423,
+      "sortino": -0.1575,
+      "max_drawdown_pct": 3.2499,
+      "profit_factor": 0.5447,
+      "win_rate_pct": 18.3673,
+      "expectancy_eur": -0.3059,
+      "expectancy_R": -0.1919,
+      "avg_trade_pct": -0.7905,
+      "total_costs": 8.4124,
+      "exposure_pct": 3.6655,
+      "years": 6.9076
+    },
+    "full_spread_slippage_eur": 2.52,
+    "full_kraken_net_profit": -24.48,
+    "oos": {
+      "trades": 30,
+      "net_profit": -9.72,
+      "expectancy_R": -0.2,
+      "profit_factor": 0.53,
+      "sharpe_trades": -0.61,
+      "compounded_return_pct": -1.94
+    },
+    "walk_forward_windows": [
+      {
+        "test_start": "2022-09-09 08:00:00+00:00",
+        "test_end": "2023-03-09 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 25.0,
+          "range_n": 30,
+          "trail_atr": 2.0
+        },
+        "train_expectancy_R": -0.10214803716864454,
+        "oos_trades": 0,
+        "oos_expectancy_R": 0.0,
+        "oos_net_profit": 0.0
+      },
+      {
+        "test_start": "2023-03-09 08:00:00+00:00",
+        "test_end": "2023-09-09 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 25.0,
+          "range_n": 30,
+          "trail_atr": 2.0
+        },
+        "train_expectancy_R": -0.10552397691059426,
+        "oos_trades": 4,
+        "oos_expectancy_R": -0.3040222124044111,
+        "oos_net_profit": -1.8698653990070397
+      },
+      {
+        "test_start": "2023-09-09 08:00:00+00:00",
+        "test_end": "2024-03-09 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 25.0,
+          "range_n": 30,
+          "trail_atr": 2.0
+        },
+        "train_expectancy_R": -0.19386317318313606,
+        "oos_trades": 8,
+        "oos_expectancy_R": 0.11227545916468473,
+        "oos_net_profit": 1.393316066277066
+      },
+      {
+        "test_start": "2024-03-09 08:00:00+00:00",
+        "test_end": "2024-09-09 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 15.0,
+          "range_n": 30,
+          "trail_atr": 3.0
+        },
+        "train_expectancy_R": 0.3913428429361877,
+        "oos_trades": 4,
+        "oos_expectancy_R": -0.3056355448162894,
+        "oos_net_profit": -1.9932693602084441
+      },
+      {
+        "test_start": "2024-09-09 08:00:00+00:00",
+        "test_end": "2025-03-09 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 15.0,
+          "range_n": 30,
+          "trail_atr": 3.0
+        },
+        "train_expectancy_R": 0.2747134041667567,
+        "oos_trades": 5,
+        "oos_expectancy_R": -0.35622566233801833,
+        "oos_net_profit": -2.919395457386827
+      },
+      {
+        "test_start": "2025-03-09 08:00:00+00:00",
+        "test_end": "2025-09-09 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 15.0,
+          "range_n": 30,
+          "trail_atr": 3.0
+        },
+        "train_expectancy_R": 0.10867680771813172,
+        "oos_trades": 2,
+        "oos_expectancy_R": 1.060198124738211,
+        "oos_net_profit": 3.513653897266124
+      },
+      {
+        "test_start": "2025-09-09 08:00:00+00:00",
+        "test_end": "2026-03-09 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 15.0,
+          "range_n": 30,
+          "trail_atr": 3.0
+        },
+        "train_expectancy_R": 0.30673797694753446,
+        "oos_trades": 2,
+        "oos_expectancy_R": -0.8936348469556232,
+        "oos_net_profit": -2.9121766309099257
+      },
+      {
+        "test_start": "2026-03-09 08:00:00+00:00",
+        "test_end": "2026-09-09 08:00:00+00:00",
+        "params": {
+          "squeeze_pct": 15.0,
+          "range_n": 30,
+          "trail_atr": 2.0
+        },
+        "train_expectancy_R": -0.05336645225759894,
+        "oos_trades": 3,
+        "oos_expectancy_R": -0.6164957303522173,
+        "oos_net_profit": -3.016722838804867
+      },
+      {
+        "test_start": "2026-09-09 08:00:00+00:00",
+        "test_end": "2026-11-30 20:00:00+00:00",
+        "params": {
+          "squeeze_pct": 15.0,
+          "range_n": 15,
+          "trail_atr": 2.0
+        },
+        "train_expectancy_R": 0.44338808143006697,
+        "oos_trades": 2,
+        "oos_expectancy_R": -0.5821161379609313,
+        "oos_net_profit": -1.9194426905885393
+      }
+    ],
+    "monte_carlo_dd": {
+      "p50": 2.91,
+      "p95": 4.74,
+      "p99": 5.39,
+      "prob_loss_pct": 89.25
+    },
+    "random_baseline": {
+      "percentile": 30.6,
+      "random_mean_pct": -0.365,
+      "strategy_pct": -0.791
+    },
+    "sensitivity_positive_pct": 4.2,
+    "buy_and_hold_pct": 405.7,
+    "passes_paper_criteria": false
+  }
+]
