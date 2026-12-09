@@ -1,0 +1,75 @@
+name: Control (parada de emergencia)
+
+# Modo sin servidor: la app lanza este workflow para activar o quitar la parada de emergencia,
+# o reanudar tras una parada automática. Solo PAPER. No existe ninguna acción para cambiar
+# límites, pasar a LIVE ni retirar fondos.
+on:
+  workflow_dispatch:
+    inputs:
+      portfolio:
+        description: Cartera
+        type: choice
+        options: [principal, doge, todas]
+        default: todas
+      action:
+        description: Acción
+        type: choice
+        options: [kill, kill_off, resume]
+        default: kill
+      reason:
+        description: "Solo para resume: max_drawdown | api_errors"
+        default: ""
+      who:
+        description: Quién lo pide
+        default: app
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper          # nunca a la vez que el paso diario
+  cancel-in-progress: false
+
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recuperar estado (rama paper)
+        run: git fetch origin paper:paper && git worktree add paperstate paper
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e engine
+      - name: Aplicar acción
+        env:
+          PORTFOLIO: ${{ inputs.portfolio }}
+          ACTION: ${{ inputs.action }}
+          REASON: ${{ inputs.reason }}
+          WHO: ${{ inputs.who }}
+        run: |
+          case "$PORTFOLIO" in todas) set -- principal doge ;; *) set -- "$PORTFOLIO" ;; esac
+          for p in "$@"; do
+            if [ "$p" = principal ]; then db=state.db; lim=config/risk_limits.yaml; syms=BTC/EUR,ETH/EUR
+            else db=doge.db; lim=config/risk_limits_doge.yaml; syms=DOGE/EUR; fi
+            [ -f "paperstate/$db" ] || { echo "sin estado para $p"; continue; }
+            url="sqlite:///paperstate/$db"
+            case "$ACTION" in
+              kill)     python -m cqs.paper.cli --db "$url" kill --who "$WHO" ;;
+              kill_off) python -m cqs.paper.cli --db "$url" kill --off --who "$WHO" ;;
+              resume)
+                case "$REASON" in max_drawdown|api_errors) ;; *) echo "motivo no válido"; exit 1 ;; esac
+                python -m cqs.paper.cli --db "$url" resume --reason "$REASON" --who "$WHO" ;;
+            esac
+            python -m cqs.paper.snapshot --db "$url" --limits "$lim" --name "$p" --symbols "$syms" --out "paperstate/snapshot-$p.json"
+          done
+      - name: Guardar estado
+        working-directory: paperstate
+        run: |
+          git config user.name "cqs-paper-bot"
+          git config user.email "cqs-paper-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -qm "control: ${{ inputs.action }} ${{ inputs.portfolio }} ($(date -u +%FT%TZ))"
+          git push origin HEAD:paper

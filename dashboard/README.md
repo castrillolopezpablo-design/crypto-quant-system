@@ -14,6 +14,13 @@ tiene endpoints para eso.
   y la reanudación `REANUDAR`; ambas quedan registradas en el motor.
 - Cabeceras: `X-Frame-Options: DENY`, HSTS, `nosniff`, `no-referrer`; `noindex`.
 
+## Modos
+- **Sin servidor (`CQS_SOURCE=github`):** lee el estado de la rama `paper` y lanza el workflow de
+  control para la parada de emergencia. Necesita `CQS_GITHUB_REPO` y `CQS_GITHUB_TOKEN`
+  (fine-grained, solo este repo: Contents read, Actions read/write). Permite cambiar entre la
+  cartera BTC/ETH y el experimento DOGE.
+- **Servidor:** consulta la API del motor (`CQS_API_URL`).
+
 ## Variables (Vercel → Settings → Environment Variables)
 Ver `.env.example`: `CQS_API_URL`, `CQS_READ_TOKEN`, `CQS_ADMIN_TOKEN`, `SUPABASE_URL`,
 `SUPABASE_ANON_KEY`, `DASHBOARD_ALLOWED_EMAILS`.

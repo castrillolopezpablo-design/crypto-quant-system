@@ -1,7 +1,7 @@
 import EmergencyPanel from "@/components/EmergencyPanel";
 import EquityChart from "@/components/EquityChart";
 import { ApiError, Card, Empty, Stat } from "@/components/ui";
-import { api } from "@/lib/api";
+import { api, isGithubMode } from "@/lib/api";
 import { dt, eur, num, pct } from "@/lib/format";
 
 const HALT_LABEL: Record<string, string> = {
@@ -83,7 +83,7 @@ export default async function Overview() {
             </div>
           )}
         </Card>
-        <Card title="Emergencia">
+        <Card title={isGithubMode() ? "Emergencia (todas las carteras)" : "Emergencia"}>
           <EmergencyPanel halts={s.halts} />
         </Card>
       </div>

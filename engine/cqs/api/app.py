@@ -36,6 +36,7 @@ class Settings(BaseModel):
     read_token_sha256: str = ""
     admin_token_sha256: str = ""
     cors_origin: str = ""
+    symbols: tuple[str, ...] = ("BTC/EUR", "ETH/EUR")
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -165,7 +166,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         limits = RiskLimits.from_yaml(s.limits_path)
         return {
             "exchange": "bitvavo",
-            "symbols": ["BTC/EUR", "ETH/EUR"],
+            "symbols": list(s.symbols),
             "strategy": "trend_filter",
             "params": TrendFilterParams().as_dict(),
             "risk_limits": limits.model_dump(),

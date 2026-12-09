@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { requireSession } from "@/lib/session";
-import { logout } from "../actions";
+import { currentPortfolio, isGithubMode } from "@/lib/api";
+import { PORTFOLIOS, PORTFOLIO_LABEL } from "@/lib/github-core";
+import { logout, selectPortfolio } from "../actions";
 
 export const dynamic = "force-dynamic";
 
@@ -13,6 +15,8 @@ const NAV = [
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
   await requireSession();
+  const multi = isGithubMode();
+  const current = await currentPortfolio();
   return (
     <div className="mx-auto max-w-6xl px-4 py-6">
       <header className="mb-6 flex items-center justify-between gap-4">
@@ -30,6 +34,24 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           <button className="text-sm text-zinc-500 hover:text-zinc-200">Salir</button>
         </form>
       </header>
+      {multi && (
+        <div className="mb-5 flex gap-2">
+          {PORTFOLIOS.map((p) => (
+            <form key={p} action={selectPortfolio}>
+              <input type="hidden" name="p" value={p} />
+              <button
+                className={`rounded-full px-3 py-1 text-sm ${
+                  p === current
+                    ? "bg-zinc-100 text-zinc-900"
+                    : "border border-zinc-700 text-zinc-400 hover:text-zinc-100"
+                }`}
+              >
+                {PORTFOLIO_LABEL[p]}
+              </button>
+            </form>
+          ))}
+        </div>
+      )}
       {children}
     </div>
   );

@@ -39,6 +39,11 @@ jobs:
         run: |
           python -m cqs.paper.cli --db sqlite:///paperstate/doge.db --limits config/risk_limits_doge.yaml step --symbols DOGE/EUR | tee paperstate/doge_last_step.json
           python -m cqs.paper.cli --db sqlite:///paperstate/doge.db status | tee paperstate/doge_status.json
+      - name: Exportar estado para la app (modo sin servidor)
+        if: always()
+        run: |
+          python -m cqs.paper.snapshot --db sqlite:///paperstate/state.db --limits config/risk_limits.yaml --name principal --symbols BTC/EUR,ETH/EUR --out paperstate/snapshot-principal.json
+          [ -f paperstate/doge.db ] && python -m cqs.paper.snapshot --db sqlite:///paperstate/doge.db --limits config/risk_limits_doge.yaml --name doge --symbols DOGE/EUR --out paperstate/snapshot-doge.json || true
       - name: Guardar estado
         if: always()
         working-directory: paperstate
