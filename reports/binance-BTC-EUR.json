@@ -1,0 +1,58 @@
+{
+  "exchange": "binance",
+  "symbol": "BTC/EUR",
+  "stats": [
+    {
+      "timeframe": "15m",
+      "bars": 242120,
+      "first": "2020-01-03 08:00:00+00:00",
+      "last": "2026-11-30 23:45:00+00:00",
+      "std_bar_pct": 0.3357,
+      "median_abs_bar_pct": 0.1223,
+      "atr14_median_pct": 0.3313,
+      "annualized_vol_pct": 62.83,
+      "roundtrip_cost_pct": 0.6,
+      "cost_over_std": 1.788,
+      "cost_in_R_2atr": 0.905
+    },
+    {
+      "timeframe": "1h",
+      "bars": 60523,
+      "first": "2020-01-03 08:00:00+00:00",
+      "last": "2026-11-30 23:00:00+00:00",
+      "std_bar_pct": 0.6454,
+      "median_abs_bar_pct": 0.2374,
+      "atr14_median_pct": 0.7105,
+      "annualized_vol_pct": 60.4,
+      "roundtrip_cost_pct": 0.6,
+      "cost_over_std": 0.93,
+      "cost_in_R_2atr": 0.422
+    },
+    {
+      "timeframe": "4h",
+      "bars": 15117,
+      "first": "2020-01-03 08:00:00+00:00",
+      "last": "2026-11-30 20:00:00+00:00",
+      "std_bar_pct": 1.2511,
+      "median_abs_bar_pct": 0.4717,
+      "atr14_median_pct": 1.4801,
+      "annualized_vol_pct": 58.55,
+      "roundtrip_cost_pct": 0.6,
+      "cost_over_std": 0.48,
+      "cost_in_R_2atr": 0.203
+    },
+    {
+      "timeframe": "1d",
+      "bars": 2508,
+      "first": "2020-01-04 00:00:00+00:00",
+      "last": "2026-11-30 00:00:00+00:00",
+      "std_bar_pct": 3.1048,
+      "median_abs_bar_pct": 1.3171,
+      "atr14_median_pct": 3.8897,
+      "annualized_vol_pct": 59.32,
+      "roundtrip_cost_pct": 0.6,
+      "cost_over_std": 0.193,
+      "cost_in_R_2atr": 0.077
+    }
+  ]
+}

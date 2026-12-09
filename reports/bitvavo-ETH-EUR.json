@@ -1,0 +1,58 @@
+{
+  "exchange": "bitvavo",
+  "symbol": "ETH/EUR",
+  "stats": [
+    {
+      "timeframe": "15m",
+      "bars": 259175,
+      "first": "2019-03-08 10:30:00+00:00",
+      "last": "2026-12-09 11:45:00+00:00",
+      "std_bar_pct": 0.4512,
+      "median_abs_bar_pct": 0.1693,
+      "atr14_median_pct": 0.4191,
+      "annualized_vol_pct": 84.45,
+      "roundtrip_cost_pct": 0.6,
+      "cost_over_std": 1.33,
+      "cost_in_R_2atr": 0.716
+    },
+    {
+      "timeframe": "1h",
+      "bars": 61469,
+      "first": "2019-03-08 12:00:00+00:00",
+      "last": "2026-12-09 11:00:00+00:00",
+      "std_bar_pct": 0.8902,
+      "median_abs_bar_pct": 0.3293,
+      "atr14_median_pct": 0.9517,
+      "annualized_vol_pct": 83.32,
+      "roundtrip_cost_pct": 0.6,
+      "cost_over_std": 0.674,
+      "cost_in_R_2atr": 0.315
+    },
+    {
+      "timeframe": "4h",
+      "bars": 14521,
+      "first": "2019-04-02 08:00:00+00:00",
+      "last": "2026-12-09 08:00:00+00:00",
+      "std_bar_pct": 1.778,
+      "median_abs_bar_pct": 0.6623,
+      "atr14_median_pct": 2.011,
+      "annualized_vol_pct": 83.2,
+      "roundtrip_cost_pct": 0.6,
+      "cost_over_std": 0.337,
+      "cost_in_R_2atr": 0.149
+    },
+    {
+      "timeframe": "1d",
+      "bars": 2155,
+      "first": "2020-02-12 00:00:00+00:00",
+      "last": "2026-12-08 00:00:00+00:00",
+      "std_bar_pct": 4.4261,
+      "median_abs_bar_pct": 1.8873,
+      "atr14_median_pct": 5.3266,
+      "annualized_vol_pct": 84.56,
+      "roundtrip_cost_pct": 0.6,
+      "cost_over_std": 0.136,
+      "cost_in_R_2atr": 0.056
+    }
+  ]
+}
