@@ -31,6 +31,6 @@ def resample_ohlcv(
     out = out[counts >= max(1, int(min_coverage * per_bucket + 1e-9))]
     # El último intervalo debe haber terminado según los datos disponibles.
     last_end = df.index[-1] + src.delta
-    out = out[out.index + dst.delta <= last_end]
+    out = out[pd.DatetimeIndex(out.index) + dst.delta <= last_end]
     out.index.name = "ts"
     return out.astype("float64")
