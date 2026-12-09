@@ -1,6 +1,8 @@
 """CLI de paper trading.
 
 python -m cqs.paper.cli --db sqlite:///paper/state.db step
+python -m cqs.paper.cli --db sqlite:///paper/doge.db --limits config/risk_limits_doge.yaml \
+    step --symbols DOGE/EUR
 python -m cqs.paper.cli --db sqlite:///paper/state.db status
 python -m cqs.paper.cli --db sqlite:///paper/state.db kill --who Pablo
 python -m cqs.paper.cli --db sqlite:///paper/state.db resume --reason max_drawdown --who Pablo
@@ -11,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import sys
 from pathlib import Path
 
@@ -26,18 +29,18 @@ from cqs.persistence.store import StateStore, equity_snapshots, trades
 from cqs.risk import RiskLimits
 
 SYMBOLS = ("BTC/EUR", "ETH/EUR")
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(os.environ.get("CQS_ROOT") or Path(__file__).resolve().parents[3])
 
 
 def fetch_market(
-    exchange: str, now: pd.Timestamp
+    exchange: str, now: pd.Timestamp, symbols: tuple[str, ...] = SYMBOLS
 ) -> tuple[dict[str, pd.DataFrame], dict[str, Quote]]:
     import ccxt
 
     client = getattr(ccxt, exchange)({"enableRateLimit": True})
     dailies, quotes = {}, {}
     last_closed = last_closed_open_time(now, Timeframe.D1)
-    for s in SYMBOLS:
+    for s in symbols:
         sym = s
         rows = with_retries(lambda: client.fetch_ohlcv(sym, "1d", limit=400))  # noqa: B023
         df = from_ccxt_rows(rows)
@@ -83,6 +86,9 @@ def main(argv: list[str] | None = None) -> int:
     st = sub.add_parser("step")
     st.add_argument("--exchange", default="bitvavo")
     st.add_argument("--equity", type=float, default=500.0)
+    st.add_argument(
+        "--symbols", default=",".join(SYMBOLS), help="pares separados por comas (p. ej. DOGE/EUR)"
+    )
     sub.add_parser("status")
     k = sub.add_parser("kill")
     k.add_argument("--who", required=True)
@@ -99,7 +105,8 @@ def main(argv: list[str] | None = None) -> int:
         trader = PaperTrader(
             store, RiskLimits.from_yaml(a.limits), notifier=from_env(), initial_equity=a.equity
         )
-        dailies, quotes = fetch_market(a.exchange, now)
+        symbols = tuple(x.strip() for x in a.symbols.split(",") if x.strip())
+        dailies, quotes = fetch_market(a.exchange, now, symbols)
         rep = trader.step(now, dailies, quotes)
         print(json.dumps(rep.__dict__, default=str, ensure_ascii=False, indent=1))
     elif a.cmd == "status":

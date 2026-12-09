@@ -11,6 +11,7 @@ const securityHeaders = [
 
 const config: NextConfig = {
   poweredByHeader: false,
+  output: "standalone", // imagen Docker mínima para desplegar junto al bot
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

@@ -15,10 +15,10 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   await requireSession();
   return (
     <div className="mx-auto max-w-6xl px-4 py-6">
-      <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-6">
+      <header className="mb-6 flex items-center justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-6">
           <span className="font-semibold">CQS</span>
-          <nav className="flex gap-4 text-sm text-zinc-400">
+          <nav className="flex gap-4 overflow-x-auto whitespace-nowrap text-sm text-zinc-400">
             {NAV.map((n) => (
               <Link key={n.href} href={n.href} className="hover:text-zinc-100">
                 {n.label}

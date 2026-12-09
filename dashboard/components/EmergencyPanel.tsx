@@ -24,12 +24,12 @@ export default function EmergencyPanel({ halts }: { halts: string[] }) {
         <p className="text-sm text-zinc-400">
           Detiene la apertura de nuevas operaciones. Las posiciones abiertas mantienen su stop.
         </p>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <input
             name="confirm"
             placeholder="Escribe PARAR"
             autoComplete="off"
-            className="w-40 rounded-md border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm"
+            className="min-w-0 flex-1 rounded-md sm:w-40 sm:flex-none border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm"
           />
           <button
             disabled={killing}

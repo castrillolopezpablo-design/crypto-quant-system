@@ -53,3 +53,42 @@ jobs:
       - name: Ningún secreto expuesto al navegador
         run: |
           ! grep -rn "NEXT_PUBLIC_" --include=*.ts --include=*.tsx app lib components proxy.ts
+
+  stack:
+    # Levanta el stack de producción (Postgres + API + worker) y ejecuta un paso real de paper
+    # contra la API pública de Bitvavo. Sin claves de exchange.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Variables de prueba
+        run: |
+          pip install -q pyyaml
+          R=$(python -c "import hashlib;print(hashlib.sha256(b'leer').hexdigest())")
+          A=$(python -c "import hashlib;print(hashlib.sha256(b'admin').hexdigest())")
+          printf 'POSTGRES_PASSWORD=ci-%s\nAPP_DOMAIN=localhost\nCQS_READ_TOKEN=leer\nCQS_ADMIN_TOKEN=admin\nCQS_READ_TOKEN_SHA256=%s\nCQS_ADMIN_TOKEN_SHA256=%s\nDASHBOARD_ALLOWED_EMAILS=ci@example.com\n' "$RANDOM" "$R" "$A" > deploy/.env
+      - name: Build y arranque
+        working-directory: deploy
+        run: docker compose --env-file .env up -d --build --wait --wait-timeout 300 db api app caddy
+      - name: Paso de paper con el worker (una vez)
+        working-directory: deploy
+        run: docker compose --env-file .env run --rm worker python -m cqs.worker --once
+      - name: La API muestra el estado del paso
+        working-directory: deploy
+        run: |
+          docker compose --env-file .env exec -T api python -c "
+          import json, urllib.request as u
+          r = u.Request('http://127.0.0.1:8000/api/status', headers={'Authorization': 'Bearer leer'})
+          s = json.load(u.urlopen(r)); print(s); assert s['mode'] == 'paper'
+          "
+          docker compose --env-file .env exec -T db psql -U cqs -d cqs_doge -c 'select mode, cash from account'
+      - name: La app responde por HTTPS y la API no sale a internet
+        run: |
+          curl -skf https://localhost/manifest.webmanifest | grep -q standalone
+          test "$(curl -sk -o /dev/null -w '%{http_code}' https://localhost/)" = 307
+          curl -sk https://localhost/login | grep -q "Panel del sistema"
+          test "$(curl -sk -o /dev/null -w '%{redirect_url}' https://localhost/api/status)" = "https://localhost/login"
+      - name: Logs
+        if: always()
+        working-directory: deploy
+        run: docker compose --env-file .env logs --no-color | tail -100

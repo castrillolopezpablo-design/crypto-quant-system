@@ -1,0 +1,13 @@
+# Modo alternativo: dashboard en Vercel. Expone SOLO la API en API_DOMAIN.
+# Úsalo con CADDYFILE=./Caddyfile.vercel en deploy/.env.
+{$API_DOMAIN} {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=63072000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+		-Server
+	}
+	reverse_proxy api:8000
+}

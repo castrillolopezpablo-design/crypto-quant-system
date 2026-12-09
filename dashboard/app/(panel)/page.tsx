@@ -37,7 +37,7 @@ export default async function Overview() {
             {HALT_LABEL[h] ?? h}
           </span>
         ))}
-        <span className="ml-auto text-zinc-500">Último paso: {dt(s.last_step)}</span>
+        <span className="w-full text-zinc-500 sm:ml-auto sm:w-auto">Último paso: {dt(s.last_step)}</span>
       </div>
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
@@ -59,6 +59,7 @@ export default async function Overview() {
           ) : positions.data.length === 0 ? (
             <Empty>Sin posiciones. El filtro está fuera de mercado.</Empty>
           ) : (
+            <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="text-left text-zinc-500">
                 <tr>
@@ -79,6 +80,7 @@ export default async function Overview() {
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </Card>
         <Card title="Emergencia">
