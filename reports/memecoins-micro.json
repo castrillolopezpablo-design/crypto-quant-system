@@ -1,0 +1,98 @@
+{
+  "DOGE/EUR": {
+    "listed": true,
+    "spread_pct": 0.03082478312563328,
+    "quote_volume_24h_eur": 518243.83114647114,
+    "slip_buy_50eur_pct": 0.015412391562841243,
+    "slip_buy_500eur_pct": 0.017114076215674068,
+    "slip_sell_500eur_pct": 0.018726205887875658
+  },
+  "SHIB/EUR": {
+    "listed": true,
+    "spread_pct": 0.048898958452181736,
+    "quote_volume_24h_eur": 259860.5967538831,
+    "slip_buy_50eur_pct": 0.024449479226085202,
+    "slip_buy_500eur_pct": 0.02706394770313203,
+    "slip_sell_500eur_pct": 0.024449479226096305
+  },
+  "PEPE/EUR": {
+    "listed": true,
+    "spread_pct": 0.08023654923403786,
+    "quote_volume_24h_eur": 1658661.1289732864,
+    "slip_buy_50eur_pct": 0.040118274617029215,
+    "slip_buy_500eur_pct": 0.040118274617029215,
+    "slip_sell_500eur_pct": 0.040118274617029215
+  },
+  "BONK/EUR": {
+    "listed": true,
+    "spread_pct": 0.14171933902100145,
+    "quote_volume_24h_eur": 145872.9324682643,
+    "slip_buy_50eur_pct": 0.07085966951050349,
+    "slip_buy_500eur_pct": 0.07085966951048128,
+    "slip_sell_500eur_pct": 0.07796754159196118
+  },
+  "WIF/EUR": {
+    "listed": true,
+    "spread_pct": 0.11379800853485918,
+    "quote_volume_24h_eur": 71749.52704954761,
+    "slip_buy_50eur_pct": 0.06444092149144875,
+    "slip_buy_500eur_pct": 0.06618804324054484,
+    "slip_sell_500eur_pct": 0.09474292311277832
+  },
+  "FLOKI/EUR": {
+    "listed": true,
+    "spread_pct": 0.17957351290684703,
+    "quote_volume_24h_eur": 109390.567454177,
+    "slip_buy_50eur_pct": 0.08978675645341383,
+    "slip_buy_500eur_pct": 0.08982829931403202,
+    "slip_sell_500eur_pct": 0.09157091631497583
+  },
+  "TRUMP/EUR": {
+    "listed": true,
+    "spread_pct": 0.08732353369233661,
+    "quote_volume_24h_eur": 860985.759702024,
+    "slip_buy_50eur_pct": 0.04366176684615919,
+    "slip_buy_500eur_pct": 0.04366176684615919,
+    "slip_sell_500eur_pct": 0.05530524373644763
+  },
+  "FARTCOIN/EUR": {
+    "listed": true,
+    "spread_pct": 0.09715340522685599,
+    "quote_volume_24h_eur": 272072.6488645242,
+    "slip_buy_50eur_pct": 0.04857670261344538,
+    "slip_buy_500eur_pct": 0.04857670261344538,
+    "slip_sell_500eur_pct": 0.04893240603380811
+  },
+  "POPCAT/EUR": {
+    "listed": true,
+    "spread_pct": 0.25354082881622236,
+    "quote_volume_24h_eur": 51605.4449649604,
+    "slip_buy_50eur_pct": 0.1462226488379459,
+    "slip_buy_500eur_pct": 0.14927764252936626,
+    "slip_sell_500eur_pct": 0.19732488054519104
+  },
+  "BRETT/EUR": {
+    "listed": true,
+    "spread_pct": 0.1433292192539039,
+    "quote_volume_24h_eur": 28572.231564455935,
+    "slip_buy_50eur_pct": 0.07166460962695353,
+    "slip_buy_500eur_pct": 0.0914699817142095,
+    "slip_sell_500eur_pct": 0.07492330999985253
+  },
+  "BTC/EUR": {
+    "listed": true,
+    "spread_pct": 0.0021391975869851218,
+    "quote_volume_24h_eur": 94205802.13856284,
+    "slip_buy_50eur_pct": 0.001069598793490556,
+    "slip_buy_500eur_pct": 0.001069598793490556,
+    "slip_sell_500eur_pct": 0.001069598793490556
+  },
+  "ETH/EUR": {
+    "listed": true,
+    "spread_pct": 0.000719499516135921,
+    "quote_volume_24h_eur": 24667082.500028078,
+    "slip_buy_50eur_pct": 0.0003597497580498654,
+    "slip_buy_500eur_pct": 0.0003597497580498654,
+    "slip_sell_500eur_pct": 0.0003597497580720699
+  }
+}
