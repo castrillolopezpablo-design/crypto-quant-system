@@ -1,0 +1,19 @@
+# Experimento DOGE/EUR: SOLO PAPER. Decidido por Pablo el 2026-12-09 tras el backtest de memecoins
+# (cesta de 6 memecoins: -35 % con el filtro; DOGE sola: +19 % con drawdown del 56 % del tramo).
+# Cuenta paper separada (paper/doge.db): sus paradas no afectan a la cartera BTC/ETH.
+# Asignación: la mitad del 10 % del filtro principal. El resto de límites, iguales o más estrictos.
+# No existe configuración LIVE para este experimento.
+risk_per_trade_pct:
+  trend: 0.50
+  breakout: 0.35
+  mean_reversion: 0.25
+max_daily_loss_pct: 1.0
+max_drawdown_pct: 15.0
+max_open_positions: 1
+max_total_exposure_pct: 60.0
+max_exposure_per_asset_pct: 40.0
+leverage: 1
+min_net_expectancy_R: 0.10
+max_spread_pct: 0.15
+max_data_lag_bars: 1
+trend_filter_allocation_pct: 5.0
