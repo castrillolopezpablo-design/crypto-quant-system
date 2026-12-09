@@ -1,12 +1,11 @@
-# HTTPS automático (Let's Encrypt) para la API. El dashboard vive en Vercel.
-{$API_DOMAIN} {
+# Modo por defecto: la app (panel) y el bot en el mismo servidor.
+# Solo se publica la app en APP_DOMAIN con HTTPS automático. La API del motor NO sale a
+# internet: la app la consulta por la red interna de Docker.
+{$APP_DOMAIN} {
 	encode gzip
 	header {
 		Strict-Transport-Security "max-age=63072000; includeSubDomains"
-		X-Content-Type-Options nosniff
-		X-Frame-Options DENY
-		Referrer-Policy no-referrer
 		-Server
 	}
-	reverse_proxy api:8000
+	reverse_proxy app:3000
 }

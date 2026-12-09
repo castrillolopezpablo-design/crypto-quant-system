@@ -1,6 +1,7 @@
 # Stack del servidor (Hetzner u otro VPS). Solo PAPER.
 #   cp deploy/.env.example deploy/.env && chmod 600 deploy/.env   # rellenar
 #   docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+# Un solo despliegue: bot (API + worker + Postgres) y la app del panel, detrás de Caddy (HTTPS).
 # Solo Caddy publica puertos (80/443). Postgres, API y worker quedan en la red interna.
 
 x-hardening: &hardening
@@ -68,16 +69,36 @@ services:
       retries: 3
     networks: [internal, egress]
 
+  app:
+    <<: *hardening
+    build: { context: .., dockerfile: deploy/dashboard.Dockerfile, args: { NODE_IMAGE: "${NODE_IMAGE:-node:22-alpine}" } }
+    image: cqs-app:latest
+    tmpfs: [/tmp, /app/.next/cache]
+    environment:
+      CQS_API_URL: http://api:8000          # red interna: la API no sale a internet
+      # Sin Supabase o sin lista de correos configurados, nadie puede entrar (falla cerrado).
+      CQS_READ_TOKEN: ${CQS_READ_TOKEN:-}
+      CQS_ADMIN_TOKEN: ${CQS_ADMIN_TOKEN:-}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY:-}
+      DASHBOARD_ALLOWED_EMAILS: ${DASHBOARD_ALLOWED_EMAILS:-}
+    depends_on: [api]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/manifest.webmanifest').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      retries: 3
+    networks: [internal, web]
+
   caddy:
     image: ${CADDY_IMAGE:-caddy:2-alpine}
     restart: unless-stopped
     ports: ["80:80", "443:443"]
     environment:
-      API_DOMAIN: ${API_DOMAIN:?falta API_DOMAIN}
+      APP_DOMAIN: ${APP_DOMAIN:-}
+      API_DOMAIN: ${API_DOMAIN:-}
     volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${CADDYFILE:-./Caddyfile}:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
-    depends_on: [api]
     networks: [web]
 
 networks:
