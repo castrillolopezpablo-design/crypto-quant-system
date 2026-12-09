@@ -2,7 +2,9 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { adminPost } from "@/lib/api";
+import { cookies } from "next/headers";
+import { adminAction } from "@/lib/api";
+import { asPortfolio } from "@/lib/github-core";
 import { isLoggedIn, signIn, signOut } from "@/lib/session";
 
 export type ActionState = { ok: boolean; message: string } | null;
@@ -36,11 +38,15 @@ export async function killSwitch(_: ActionState, form: FormData): Promise<Action
   if (String(form.get("confirm") ?? "").trim().toUpperCase() !== "PARAR") {
     return { ok: false, message: "Escribe PARAR para confirmar." };
   }
-  const r = await adminPost("/api/kill", { who: "dashboard" });
+  const r = await adminAction("kill");
   revalidatePath("/");
-  return r.ok
-    ? { ok: true, message: "Botón de emergencia activado. No se abrirán nuevas operaciones." }
-    : { ok: false, message: `No se pudo activar: ${r.error}` };
+  if (!r.ok) return { ok: false, message: `No se pudo activar: ${r.error}` };
+  return {
+    ok: true,
+    message: r.queued
+      ? "Parada enviada. Se aplica a todas las carteras en 1–2 minutos; recarga para verla."
+      : "Botón de emergencia activado. No se abrirán nuevas operaciones.",
+  };
 }
 
 export async function resume(_: ActionState, form: FormData): Promise<ActionState> {
@@ -52,11 +58,25 @@ export async function resume(_: ActionState, form: FormData): Promise<ActionStat
     return { ok: false, message: "Escribe REANUDAR para confirmar." };
   }
   const r =
-    reason === "kill_switch"
-      ? await adminPost("/api/kill/off", { who: "dashboard" })
-      : await adminPost("/api/resume", { reason, who: "dashboard" });
+    reason === "kill_switch" ? await adminAction("kill_off") : await adminAction("resume", reason);
   revalidatePath("/");
-  return r.ok
-    ? { ok: true, message: `Reanudado (${reason}).` }
-    : { ok: false, message: `No se pudo reanudar: ${r.error}` };
+  if (!r.ok) return { ok: false, message: `No se pudo reanudar: ${r.error}` };
+  return {
+    ok: true,
+    message: r.queued
+      ? "Reanudación enviada. Se aplica en 1–2 minutos; recarga para verla."
+      : `Reanudado (${reason}).`,
+  };
+}
+
+export async function selectPortfolio(form: FormData): Promise<void> {
+  if (!(await isLoggedIn())) return;
+  (await cookies()).set("cqs_portfolio", asPortfolio(String(form.get("p") ?? "")), {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    path: "/",
+    maxAge: 365 * 24 * 3600,
+  });
+  revalidatePath("/", "layout");
 }

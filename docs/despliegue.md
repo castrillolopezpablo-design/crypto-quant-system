@@ -1,5 +1,29 @@
 # Despliegue (Fase 9) — solo PAPER
 
+Hay dos formas. **La A no necesita servidor** y es la recomendada para empezar.
+
+## A. Sin servidor: bot en GitHub Actions y app en Vercel (gratis)
+- El bot ya se ejecuta cada noche en GitHub Actions (workflow "Paper trading diario"). Tras cada
+  paso deja el estado de cada cartera en la rama `paper` (`snapshot-principal.json`,
+  `snapshot-doge.json`).
+- La app (Vercel, plan gratuito) lee ese estado con un token de GitHub de solo lectura y, para la
+  parada de emergencia, lanza el workflow "Control (parada de emergencia)". La parada se aplica
+  en 1–2 minutos y siempre antes del siguiente paso diario.
+- El motor NO corre en Vercel: Vercel solo muestra la app.
+
+Pasos:
+1. **Supabase:** igual que en el apartado 1 de abajo.
+2. **Token de GitHub:** github.com → Settings → Developer settings → Fine-grained tokens →
+   Generate. Repository access: *Only select repositories* → `crypto-quant-system`.
+   Permisos: **Contents: Read-only** y **Actions: Read and write**. Nada más. Caducidad: 1 año.
+3. **Vercel:** New Project → importa el repo → Root Directory `dashboard`. Variables:
+   `CQS_SOURCE=github`, `CQS_GITHUB_REPO=castrillolopezpablo-design/crypto-quant-system`,
+   `CQS_GITHUB_TOKEN=<token>`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`,
+   `DASHBOARD_ALLOWED_EMAILS=<tu correo>`. Deploy.
+4. Abre la dirección `https://<proyecto>.vercel.app` en el móvil e instálala (apartado 3).
+
+## B. Con servidor propio (todo en un VPS)
+
 Arquitectura en producción:
 
 - **Un solo servidor (Hetzner u otro VPS), un solo comando:** el bot (Postgres + API + worker
