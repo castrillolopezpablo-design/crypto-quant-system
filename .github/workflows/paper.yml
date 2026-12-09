@@ -34,6 +34,11 @@ jobs:
         run: |
           python -m cqs.paper.cli --db sqlite:///paperstate/state.db step | tee paperstate/last_step.json
           python -m cqs.paper.cli --db sqlite:///paperstate/state.db status | tee paperstate/status.json
+      - name: Experimento DOGE/EUR (cuenta paper separada)
+        continue-on-error: true  # un fallo del experimento no debe bloquear la cartera principal
+        run: |
+          python -m cqs.paper.cli --db sqlite:///paperstate/doge.db --limits config/risk_limits_doge.yaml step --symbols DOGE/EUR | tee paperstate/doge_last_step.json
+          python -m cqs.paper.cli --db sqlite:///paperstate/doge.db status | tee paperstate/doge_status.json
       - name: Guardar estado
         if: always()
         working-directory: paperstate
