@@ -52,4 +52,4 @@ jobs:
           NEXT_TELEMETRY_DISABLED: "1"
       - name: Ningún secreto expuesto al navegador
         run: |
-          ! grep -rn "NEXT_PUBLIC_" --include=*.ts --include=*.tsx app lib components
+          ! grep -rn "NEXT_PUBLIC_" --include=*.ts --include=*.tsx app lib components proxy.ts

@@ -3,26 +3,24 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { adminPost } from "@/lib/api";
-import { checkPassword } from "@/lib/session-core";
-import { endSession, isLoggedIn, startSession } from "@/lib/session";
+import { isLoggedIn, signIn, signOut } from "@/lib/session";
 
 export type ActionState = { ok: boolean; message: string } | null;
 
 const RESUMABLE = new Set(["max_drawdown", "api_errors", "kill_switch"]);
 
 export async function login(_: ActionState, form: FormData): Promise<ActionState> {
+  const email = String(form.get("email") ?? "").trim();
   const password = String(form.get("password") ?? "");
-  // Pequeño retardo fijo para frenar fuerza bruta.
-  await new Promise((r) => setTimeout(r, 400));
-  if (!checkPassword(password, process.env.DASHBOARD_PASSWORD_SHA256)) {
-    return { ok: false, message: "Contraseña incorrecta o panel sin configurar." };
+  if (!(await signIn(email, password))) {
+    // Mismo mensaje para correo no autorizado y contraseña incorrecta.
+    return { ok: false, message: "Credenciales incorrectas o acceso no autorizado." };
   }
-  await startSession();
   redirect("/");
 }
 
 export async function logout(): Promise<void> {
-  await endSession();
+  await signOut();
   redirect("/login");
 }
 

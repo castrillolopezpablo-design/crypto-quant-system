@@ -8,6 +8,14 @@ export default function LoginForm() {
   return (
     <form action={action} className="space-y-4">
       <input
+        type="email"
+        name="email"
+        required
+        autoComplete="username"
+        placeholder="Correo"
+        className="w-full rounded-md border border-zinc-700 bg-zinc-950 px-3 py-2 outline-none focus:border-zinc-400"
+      />
+      <input
         type="password"
         name="password"
         required
