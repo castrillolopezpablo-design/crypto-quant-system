@@ -3,40 +3,40 @@
     "exchange": "binance",
     "period": "2020-09-20 a 2026-11-30",
     "fixed_100": {
-      "net_profit": 2575.873527228361,
-      "net_return_pct": 515.1747054456722,
-      "cagr_pct": 34.0915090007611,
-      "sharpe": 1.0292341827893265,
-      "sortino": 0.8808518910529016,
-      "max_drawdown_pct": 42.79380848728137,
-      "trades": 58,
-      "trades_per_year": 9.365384615384615,
-      "win_rate_pct": 24.137931034482758,
-      "profit_factor": 2.3420887302670144,
-      "avg_trade_eur": 44.41161253842005,
-      "total_fees": 213.1276459003812,
-      "avg_exposure_pct": 45.237884947946334,
+      "net_profit": 2466.5476974438043,
+      "net_return_pct": 493.30953948876083,
+      "cagr_pct": 33.3102055228808,
+      "sharpe": 1.0135943455909795,
+      "sortino": 0.8635700863352936,
+      "max_drawdown_pct": 42.380188633749974,
+      "trades": 59,
+      "trades_per_year": 9.52685676392573,
+      "win_rate_pct": 23.728813559322035,
+      "profit_factor": 2.300512017706719,
+      "avg_trade_eur": 41.805893177013644,
+      "total_fees": 208.27044884002802,
+      "avg_exposure_pct": 45.27085594891734,
       "years": 6.193018480492813
     },
     "fixed_100_kraken": {
-      "net_profit": 1955.8627342497489,
-      "net_return_pct": 391.17254684994975,
-      "cagr_pct": 29.30492085905394,
-      "sharpe": 0.9210682719530948,
-      "sortino": 0.787411329630225,
-      "max_drawdown_pct": 46.12367616290338,
-      "trades": 58,
-      "trades_per_year": 9.365384615384615,
-      "win_rate_pct": 24.137931034482758,
-      "profit_factor": 1.9781207874875928,
-      "avg_trade_eur": 33.72177128016806,
-      "total_fees": 600.3068962799567,
-      "avg_exposure_pct": 45.35059927200433,
+      "net_profit": 1859.5124373896942,
+      "net_return_pct": 371.90248747793885,
+      "cagr_pct": 28.471966924728843,
+      "sharpe": 0.9032969084755273,
+      "sortino": 0.7685713335385004,
+      "max_drawdown_pct": 45.759526558589904,
+      "trades": 59,
+      "trades_per_year": 9.52685676392573,
+      "win_rate_pct": 23.728813559322035,
+      "profit_factor": 1.942965546265197,
+      "avg_trade_eur": 31.517159955757514,
+      "total_fees": 585.4324451537591,
+      "avg_exposure_pct": 45.38572679375284,
       "years": 6.193018480492813
     },
     "buy_hold_100": {
       "cagr_pct": 30.65044999237825,
-      "sharpe": 0.7497337902340925,
+      "sharpe": 0.7480979547191025,
       "max_drawdown_pct": 74.37116359475763,
       "net_return_pct": 423.6932915721111
     },
@@ -44,86 +44,86 @@
       {
         "sma_n": 50,
         "band_pct": 0.0,
-        "sharpe": 1.23,
-        "cagr_pct": 40.0,
-        "max_dd_pct": 39.5
+        "sharpe": 1.22,
+        "cagr_pct": 39.8,
+        "max_dd_pct": 39.2
       },
       {
         "sma_n": 50,
         "band_pct": 1.0,
-        "sharpe": 1.27,
-        "cagr_pct": 41.5,
-        "max_dd_pct": 33.9
+        "sharpe": 1.25,
+        "cagr_pct": 40.6,
+        "max_dd_pct": 34.0
       },
       {
         "sma_n": 50,
         "band_pct": 2.0,
-        "sharpe": 1.35,
-        "cagr_pct": 44.7,
-        "max_dd_pct": 29.6
+        "sharpe": 1.34,
+        "cagr_pct": 44.6,
+        "max_dd_pct": 29.7
       },
       {
         "sma_n": 100,
         "band_pct": 0.0,
-        "sharpe": 1.01,
-        "cagr_pct": 33.7,
-        "max_dd_pct": 43.4
+        "sharpe": 0.99,
+        "cagr_pct": 33.0,
+        "max_dd_pct": 42.7
       },
       {
         "sma_n": 100,
         "band_pct": 1.0,
-        "sharpe": 1.03,
-        "cagr_pct": 34.1,
-        "max_dd_pct": 42.8
+        "sharpe": 1.01,
+        "cagr_pct": 33.3,
+        "max_dd_pct": 42.4
       },
       {
         "sma_n": 100,
         "band_pct": 2.0,
-        "sharpe": 1.07,
-        "cagr_pct": 36.4,
+        "sharpe": 1.05,
+        "cagr_pct": 35.0,
+        "max_dd_pct": 42.8
+      },
+      {
+        "sma_n": 150,
+        "band_pct": 0.0,
+        "sharpe": 1.02,
+        "cagr_pct": 34.5,
+        "max_dd_pct": 39.8
+      },
+      {
+        "sma_n": 150,
+        "band_pct": 1.0,
+        "sharpe": 0.97,
+        "cagr_pct": 32.2,
         "max_dd_pct": 43.2
       },
       {
         "sma_n": 150,
-        "band_pct": 0.0,
-        "sharpe": 1.0,
-        "cagr_pct": 33.8,
-        "max_dd_pct": 41.6
-      },
-      {
-        "sma_n": 150,
-        "band_pct": 1.0,
-        "sharpe": 0.95,
-        "cagr_pct": 31.5,
-        "max_dd_pct": 45.0
-      },
-      {
-        "sma_n": 150,
         "band_pct": 2.0,
-        "sharpe": 0.97,
-        "cagr_pct": 32.6,
-        "max_dd_pct": 43.5
+        "sharpe": 0.95,
+        "cagr_pct": 31.7,
+        "max_dd_pct": 43.9
       },
       {
         "sma_n": 200,
         "band_pct": 0.0,
         "sharpe": 0.88,
         "cagr_pct": 28.7,
-        "max_dd_pct": 48.5
+        "max_dd_pct": 48.6
       },
       {
         "sma_n": 200,
         "band_pct": 1.0,
         "sharpe": 0.92,
-        "cagr_pct": 30.7,
-        "max_dd_pct": 45.3
+        "cagr_pct": 31.0,
+        "max_dd_pct": 44.6
       },
       {
         "sma_n": 200,
         "band_pct": 2.0,
-        "sharpe": 0.92,
-        "cagr_pct": 30.7,
-        "max_dd_pct": 45.0
+        "sharpe": 0.93,
+        "cagr_pct": 31.2,
+        "max_dd_pct": 43.6
       }
     ],
     "sensitivity_beats_bh_sharpe_pct": 100.0,
@@ -135,7 +135,7 @@
           "sma_n": 50,
           "band_pct": 2.0
         },
-        "train_sharpe": 1.96,
+        "train_sharpe": 1.92,
         "test_return_pct": 15.55
       },
       {
@@ -146,16 +146,16 @@
           "band_pct": 2.0
         },
         "train_sharpe": 0.55,
-        "test_return_pct": -6.25
+        "test_return_pct": -6.34
       },
       {
         "test_start": "2023-09-22",
         "test_end": "2024-03-22",
         "params": {
           "sma_n": 200,
-          "band_pct": 1.0
+          "band_pct": 2.0
         },
-        "train_sharpe": 0.26,
+        "train_sharpe": 0.25,
         "test_return_pct": 94.48
       },
       {
@@ -165,7 +165,7 @@
           "sma_n": 200,
           "band_pct": 1.0
         },
-        "train_sharpe": 1.32,
+        "train_sharpe": 1.3,
         "test_return_pct": -10.55
       },
       {
@@ -182,11 +182,11 @@
         "test_start": "2025-03-25",
         "test_end": "2025-09-25",
         "params": {
-          "sma_n": 100,
+          "sma_n": 50,
           "band_pct": 2.0
         },
-        "train_sharpe": 1.11,
-        "test_return_pct": 12.94
+        "train_sharpe": 1.09,
+        "test_return_pct": 21.97
       },
       {
         "test_start": "2025-09-26",
@@ -220,104 +220,104 @@
       }
     ],
     "walk_forward_oos": {
-      "net_profit": 810.783264695166,
-      "net_return_pct": 162.15665293903322,
-      "cagr_pct": 25.83188622522843,
-      "sharpe": 0.9460868258160716,
-      "sortino": 0.847139041501119,
-      "max_drawdown_pct": 25.66366589119051,
-      "trades": 51,
-      "trades_per_year": 12.159105744125325,
-      "win_rate_pct": 29.411764705882355,
-      "profit_factor": 2.172248088176946,
-      "avg_trade_eur": 15.897711072454236,
-      "total_fees": 96.9241356743685,
+      "net_profit": 914.1051706956493,
+      "net_return_pct": 182.82103413912986,
+      "cagr_pct": 28.128764603194977,
+      "sharpe": 1.0061207897832452,
+      "sortino": 0.9005742526187845,
+      "max_drawdown_pct": 25.66366589119058,
+      "trades": 52,
+      "trades_per_year": 12.39751958224543,
+      "win_rate_pct": 32.69230769230769,
+      "profit_factor": 2.326063925278131,
+      "avg_trade_eur": 17.57894559030094,
+      "total_fees": 102.20909011805475,
       "avg_exposure_pct": 0.0,
       "years": 4.1943874058863795
     },
     "buy_hold_oos_period": {
       "cagr_pct": 17.305616228639508,
-      "sharpe": 0.5880059458204443,
+      "sharpe": 0.5878192349136747,
       "max_drawdown_pct": 56.51520445038018,
       "net_return_pct": 95.32144289303895
     },
     "walk_forward_mc": {
-      "dd_p50": 31.029473447910668,
-      "dd_p95": 49.95004519382333,
-      "prob_loss_pct": 5.82
+      "dd_p50": 29.89524997752377,
+      "dd_p95": 47.7455388074819,
+      "prob_loss_pct": 4.32
     },
     "exposure_table": [
       {
         "exposure_pct": 10,
-        "cagr_pct": 4.93,
-        "eur_per_year_on_500": 24.7,
-        "max_dd_pct": 12.0,
-        "mc_dd_p95": 18.3,
-        "trades_per_year": 9.4,
-        "fees_eur": 6.93
+        "cagr_pct": 4.86,
+        "eur_per_year_on_500": 24.3,
+        "max_dd_pct": 10.9,
+        "mc_dd_p95": 16.7,
+        "trades_per_year": 9.5,
+        "fees_eur": 6.99
       },
       {
         "exposure_pct": 15,
-        "cagr_pct": 7.2,
-        "eur_per_year_on_500": 36.0,
-        "max_dd_pct": 16.0,
-        "mc_dd_p95": 24.3,
-        "trades_per_year": 9.4,
-        "fees_eur": 11.44
+        "cagr_pct": 7.08,
+        "eur_per_year_on_500": 35.4,
+        "max_dd_pct": 14.7,
+        "mc_dd_p95": 22.3,
+        "trades_per_year": 9.5,
+        "fees_eur": 11.53
       },
       {
         "exposure_pct": 20,
-        "cagr_pct": 9.35,
-        "eur_per_year_on_500": 46.7,
-        "max_dd_pct": 19.4,
-        "mc_dd_p95": 29.0,
-        "trades_per_year": 9.4,
-        "fees_eur": 16.7
+        "cagr_pct": 9.2,
+        "eur_per_year_on_500": 46.0,
+        "max_dd_pct": 17.9,
+        "mc_dd_p95": 27.1,
+        "trades_per_year": 9.5,
+        "fees_eur": 16.79
       },
       {
         "exposure_pct": 30,
-        "cagr_pct": 13.37,
-        "eur_per_year_on_500": 66.8,
-        "max_dd_pct": 24.5,
-        "mc_dd_p95": 36.3,
-        "trades_per_year": 9.4,
-        "fees_eur": 29.53
+        "cagr_pct": 13.14,
+        "eur_per_year_on_500": 65.7,
+        "max_dd_pct": 23.0,
+        "mc_dd_p95": 34.5,
+        "trades_per_year": 9.5,
+        "fees_eur": 29.57
       },
       {
         "exposure_pct": 40,
-        "cagr_pct": 17.06,
-        "eur_per_year_on_500": 85.3,
-        "max_dd_pct": 28.5,
-        "mc_dd_p95": 41.9,
-        "trades_per_year": 9.4,
-        "fees_eur": 45.59
+        "cagr_pct": 16.75,
+        "eur_per_year_on_500": 83.8,
+        "max_dd_pct": 27.0,
+        "mc_dd_p95": 40.3,
+        "trades_per_year": 9.5,
+        "fees_eur": 45.49
       },
       {
         "exposure_pct": 60,
-        "cagr_pct": 23.64,
-        "eur_per_year_on_500": 118.2,
-        "max_dd_pct": 34.4,
-        "mc_dd_p95": 50.3,
-        "trades_per_year": 9.4,
-        "fees_eur": 87.97
+        "cagr_pct": 23.18,
+        "eur_per_year_on_500": 115.9,
+        "max_dd_pct": 33.2,
+        "mc_dd_p95": 49.1,
+        "trades_per_year": 9.5,
+        "fees_eur": 87.15
       },
       {
         "exposure_pct": 80,
-        "cagr_pct": 29.36,
-        "eur_per_year_on_500": 146.8,
-        "max_dd_pct": 39.0,
-        "mc_dd_p95": 56.7,
-        "trades_per_year": 9.4,
-        "fees_eur": 144.7
+        "cagr_pct": 28.74,
+        "eur_per_year_on_500": 143.7,
+        "max_dd_pct": 38.2,
+        "mc_dd_p95": 56.2,
+        "trades_per_year": 9.5,
+        "fees_eur": 142.35
       },
       {
         "exposure_pct": 100,
-        "cagr_pct": 34.09,
-        "eur_per_year_on_500": 170.5,
-        "max_dd_pct": 42.8,
-        "mc_dd_p95": 61.6,
-        "trades_per_year": 9.4,
-        "fees_eur": 213.13
+        "cagr_pct": 33.31,
+        "eur_per_year_on_500": 166.6,
+        "max_dd_pct": 42.4,
+        "mc_dd_p95": 61.9,
+        "trades_per_year": 9.5,
+        "fees_eur": 208.27
       }
     ]
   },
@@ -325,40 +325,40 @@
     "exchange": "bitvavo",
     "period": "2021-11-08 a 2026-12-08",
     "fixed_100": {
-      "net_profit": 214.8353604719855,
-      "net_return_pct": 42.967072094397096,
-      "cagr_pct": 7.287603879722648,
-      "sharpe": 0.40313546793519245,
-      "sortino": 0.32641164024123726,
-      "max_drawdown_pct": 43.632880143804044,
+      "net_profit": 318.9573994744387,
+      "net_return_pct": 63.791479894887736,
+      "cagr_pct": 10.197383344074694,
+      "sharpe": 0.4808373723845318,
+      "sortino": 0.3924142736651846,
+      "max_drawdown_pct": 36.71643257982523,
       "trades": 47,
       "trades_per_year": 9.249326508620689,
       "win_rate_pct": 21.27659574468085,
-      "profit_factor": 1.4161324570913452,
-      "avg_trade_eur": 4.570965116425222,
-      "total_fees": 46.13597620325792,
-      "avg_exposure_pct": 41.018407850535155,
+      "profit_factor": 1.6114008003888072,
+      "avg_trade_eur": 6.7863276483923105,
+      "total_fees": 49.57883090422819,
+      "avg_exposure_pct": 42.69792244903204,
       "years": 5.08145106091718
     },
     "fixed_100_kraken": {
-      "net_profit": 89.14129385486967,
-      "net_return_pct": 17.82825877097394,
-      "cagr_pct": 3.28124847817568,
-      "sharpe": 0.2597945159775916,
-      "sortino": 0.20963024933585284,
-      "max_drawdown_pct": 46.32388602971119,
+      "net_profit": 172.70557753929393,
+      "net_return_pct": 34.54111550785879,
+      "cagr_pct": 6.012705715300082,
+      "sharpe": 0.3460419621668671,
+      "sortino": 0.28175811008544727,
+      "max_drawdown_pct": 39.72285708729799,
       "trades": 47,
       "trades_per_year": 9.249326508620689,
       "win_rate_pct": 21.27659574468085,
-      "profit_factor": 1.1639146018962128,
-      "avg_trade_eur": 1.8966232735078556,
-      "total_fees": 132.70461745475959,
-      "avg_exposure_pct": 41.133607516253115,
+      "profit_factor": 1.3150647700085052,
+      "avg_trade_eur": 3.674586756155191,
+      "total_fees": 142.0031309285915,
+      "avg_exposure_pct": 42.83257939599855,
       "years": 5.08145106091718
     },
     "buy_hold_100": {
       "cagr_pct": -10.77806885151552,
-      "sharpe": 0.03057607849355216,
+      "sharpe": 0.04452586201119946,
       "max_drawdown_pct": 73.78003950375766,
       "net_return_pct": -43.9824699355692
     },
@@ -366,86 +366,86 @@
       {
         "sma_n": 50,
         "band_pct": 0.0,
-        "sharpe": 0.42,
-        "cagr_pct": 7.4,
-        "max_dd_pct": 42.7
+        "sharpe": 0.56,
+        "cagr_pct": 12.0,
+        "max_dd_pct": 35.8
       },
       {
         "sma_n": 50,
         "band_pct": 1.0,
-        "sharpe": 0.4,
-        "cagr_pct": 7.0,
-        "max_dd_pct": 40.6
+        "sharpe": 0.58,
+        "cagr_pct": 12.5,
+        "max_dd_pct": 33.8
       },
       {
         "sma_n": 50,
         "band_pct": 2.0,
-        "sharpe": 0.59,
-        "cagr_pct": 11.9,
-        "max_dd_pct": 34.3
+        "sharpe": 0.66,
+        "cagr_pct": 14.7,
+        "max_dd_pct": 29.4
       },
       {
         "sma_n": 100,
         "band_pct": 0.0,
-        "sharpe": 0.37,
-        "cagr_pct": 6.3,
-        "max_dd_pct": 40.4
-      },
-      {
-        "sma_n": 100,
-        "band_pct": 1.0,
-        "sharpe": 0.4,
-        "cagr_pct": 7.3,
-        "max_dd_pct": 43.6
-      },
-      {
-        "sma_n": 100,
-        "band_pct": 2.0,
-        "sharpe": 0.35,
-        "cagr_pct": 5.9,
-        "max_dd_pct": 41.9
-      },
-      {
-        "sma_n": 150,
-        "band_pct": 0.0,
-        "sharpe": 0.42,
-        "cagr_pct": 7.9,
-        "max_dd_pct": 32.4
-      },
-      {
-        "sma_n": 150,
-        "band_pct": 1.0,
-        "sharpe": 0.42,
-        "cagr_pct": 7.8,
-        "max_dd_pct": 39.2
-      },
-      {
-        "sma_n": 150,
-        "band_pct": 2.0,
-        "sharpe": 0.36,
-        "cagr_pct": 6.2,
-        "max_dd_pct": 39.4
-      },
-      {
-        "sma_n": 200,
-        "band_pct": 0.0,
-        "sharpe": 0.36,
-        "cagr_pct": 6.1,
-        "max_dd_pct": 30.5
-      },
-      {
-        "sma_n": 200,
-        "band_pct": 1.0,
         "sharpe": 0.39,
-        "cagr_pct": 6.9,
-        "max_dd_pct": 28.7
+        "cagr_pct": 7.3,
+        "max_dd_pct": 37.6
+      },
+      {
+        "sma_n": 100,
+        "band_pct": 1.0,
+        "sharpe": 0.48,
+        "cagr_pct": 10.2,
+        "max_dd_pct": 36.7
+      },
+      {
+        "sma_n": 100,
+        "band_pct": 2.0,
+        "sharpe": 0.54,
+        "cagr_pct": 12.2,
+        "max_dd_pct": 34.9
+      },
+      {
+        "sma_n": 150,
+        "band_pct": 0.0,
+        "sharpe": 0.5,
+        "cagr_pct": 10.7,
+        "max_dd_pct": 29.5
+      },
+      {
+        "sma_n": 150,
+        "band_pct": 1.0,
+        "sharpe": 0.36,
+        "cagr_pct": 6.6,
+        "max_dd_pct": 32.1
+      },
+      {
+        "sma_n": 150,
+        "band_pct": 2.0,
+        "sharpe": 0.42,
+        "cagr_pct": 8.3,
+        "max_dd_pct": 31.6
+      },
+      {
+        "sma_n": 200,
+        "band_pct": 0.0,
+        "sharpe": 0.45,
+        "cagr_pct": 9.2,
+        "max_dd_pct": 28.5
+      },
+      {
+        "sma_n": 200,
+        "band_pct": 1.0,
+        "sharpe": 0.43,
+        "cagr_pct": 8.8,
+        "max_dd_pct": 28.8
       },
       {
         "sma_n": 200,
         "band_pct": 2.0,
-        "sharpe": 0.45,
-        "cagr_pct": 8.7,
-        "max_dd_pct": 27.6
+        "sharpe": 0.48,
+        "cagr_pct": 10.4,
+        "max_dd_pct": 27.3
       }
     ],
     "sensitivity_beats_bh_sharpe_pct": 100.0,
@@ -457,7 +457,7 @@
           "sma_n": 200,
           "band_pct": 2.0
         },
-        "train_sharpe": 0.05,
+        "train_sharpe": 0.13,
         "test_return_pct": 63.05
       },
       {
@@ -467,8 +467,8 @@
           "sma_n": 200,
           "band_pct": 2.0
         },
-        "train_sharpe": 1.3,
-        "test_return_pct": -2.9
+        "train_sharpe": 1.24,
+        "test_return_pct": -1.83
       },
       {
         "test_start": "2024-11-10",
@@ -477,38 +477,38 @@
           "sma_n": 50,
           "band_pct": 2.0
         },
-        "train_sharpe": 1.57,
-        "test_return_pct": 12.1
+        "train_sharpe": 1.41,
+        "test_return_pct": 9.45
       },
       {
         "test_start": "2025-05-11",
         "test_end": "2025-11-11",
         "params": {
-          "sma_n": 50,
+          "sma_n": 100,
           "band_pct": 2.0
         },
-        "train_sharpe": 1.43,
-        "test_return_pct": 0.06
+        "train_sharpe": 1.27,
+        "test_return_pct": 2.25
       },
       {
         "test_start": "2025-11-12",
         "test_end": "2026-05-12",
         "params": {
-          "sma_n": 100,
-          "band_pct": 1.0
+          "sma_n": 50,
+          "band_pct": 0.0
         },
-        "train_sharpe": 1.18,
-        "test_return_pct": -3.63
+        "train_sharpe": 1.17,
+        "test_return_pct": -2.71
       },
       {
         "test_start": "2026-05-13",
         "test_end": "2026-11-13",
         "params": {
-          "sma_n": 100,
-          "band_pct": 1.0
+          "sma_n": 50,
+          "band_pct": 0.0
         },
-        "train_sharpe": 0.45,
-        "test_return_pct": 2.7
+        "train_sharpe": 0.63,
+        "test_return_pct": 16.44
       },
       {
         "test_start": "2026-11-14",
@@ -517,109 +517,109 @@
           "sma_n": 50,
           "band_pct": 0.0
         },
-        "train_sharpe": 0.58,
+        "train_sharpe": 0.76,
         "test_return_pct": 0.0
       }
     ],
     "walk_forward_oos": {
-      "net_profit": 378.8541147356383,
-      "net_return_pct": 75.77082294712764,
-      "cagr_pct": 20.07578360609894,
-      "sharpe": 0.7851603017575668,
-      "sortino": 0.657066050659752,
-      "max_drawdown_pct": 28.315003649286176,
-      "trades": 29,
-      "trades_per_year": 9.406971580817052,
-      "win_rate_pct": 37.93103448275862,
-      "profit_factor": 1.9500249154353657,
-      "avg_trade_eur": 13.063934990884079,
-      "total_fees": 48.14811106703023,
+      "net_profit": 514.6527214095663,
+      "net_return_pct": 102.93054428191328,
+      "cagr_pct": 25.80469321376333,
+      "sharpe": 0.902081411226475,
+      "sortino": 0.8115529988952488,
+      "max_drawdown_pct": 27.577934767866154,
+      "trades": 38,
+      "trades_per_year": 12.326376554174066,
+      "win_rate_pct": 31.57894736842105,
+      "profit_factor": 2.318364444071404,
+      "avg_trade_eur": 13.543492668672798,
+      "total_fees": 62.477119673002676,
       "avg_exposure_pct": 0.0,
       "years": 3.082819986310746
     },
     "buy_hold_oos_period": {
       "cagr_pct": 0.8570870047330592,
-      "sharpe": 0.271003694383876,
+      "sharpe": 0.27498334841314576,
       "max_drawdown_pct": 65.21934267083904,
       "net_return_pct": 2.665902043044488
     },
     "walk_forward_mc": {
-      "dd_p50": 34.9895815481283,
-      "dd_p95": 56.865289980972626,
-      "prob_loss_pct": 19.84
+      "dd_p50": 31.749639772330994,
+      "dd_p95": 51.33496907223303,
+      "prob_loss_pct": 11.459999999999999
     },
     "exposure_table": [
       {
         "exposure_pct": 10,
-        "cagr_pct": 1.42,
-        "eur_per_year_on_500": 7.1,
-        "max_dd_pct": 5.2,
-        "mc_dd_p95": 12.1,
+        "cagr_pct": 1.68,
+        "eur_per_year_on_500": 8.4,
+        "max_dd_pct": 4.5,
+        "mc_dd_p95": 11.1,
         "trades_per_year": 9.2,
-        "fees_eur": 4.54
+        "fees_eur": 4.68
       },
       {
         "exposure_pct": 15,
-        "cagr_pct": 2.07,
-        "eur_per_year_on_500": 10.3,
-        "max_dd_pct": 7.8,
-        "mc_dd_p95": 17.4,
+        "cagr_pct": 2.46,
+        "eur_per_year_on_500": 12.3,
+        "max_dd_pct": 6.4,
+        "mc_dd_p95": 15.9,
         "trades_per_year": 9.2,
-        "fees_eur": 6.87
+        "fees_eur": 7.08
       },
       {
         "exposure_pct": 20,
-        "cagr_pct": 2.67,
-        "eur_per_year_on_500": 13.3,
-        "max_dd_pct": 10.2,
-        "mc_dd_p95": 22.3,
+        "cagr_pct": 3.2,
+        "eur_per_year_on_500": 16.0,
+        "max_dd_pct": 8.4,
+        "mc_dd_p95": 20.4,
         "trades_per_year": 9.2,
-        "fees_eur": 9.22
+        "fees_eur": 9.52
       },
       {
         "exposure_pct": 30,
-        "cagr_pct": 3.74,
-        "eur_per_year_on_500": 18.7,
-        "max_dd_pct": 15.1,
-        "mc_dd_p95": 31.2,
+        "cagr_pct": 4.55,
+        "eur_per_year_on_500": 22.8,
+        "max_dd_pct": 12.4,
+        "mc_dd_p95": 28.4,
         "trades_per_year": 9.2,
-        "fees_eur": 14.0
+        "fees_eur": 14.5
       },
       {
         "exposure_pct": 40,
-        "cagr_pct": 4.67,
-        "eur_per_year_on_500": 23.4,
-        "max_dd_pct": 19.7,
-        "mc_dd_p95": 38.7,
+        "cagr_pct": 5.77,
+        "eur_per_year_on_500": 28.8,
+        "max_dd_pct": 16.3,
+        "mc_dd_p95": 35.3,
         "trades_per_year": 9.2,
-        "fees_eur": 18.83
+        "fees_eur": 19.57
       },
       {
         "exposure_pct": 60,
-        "cagr_pct": 6.13,
-        "eur_per_year_on_500": 30.6,
-        "max_dd_pct": 28.4,
-        "mc_dd_p95": 51.2,
+        "cagr_pct": 7.81,
+        "eur_per_year_on_500": 39.0,
+        "max_dd_pct": 23.6,
+        "mc_dd_p95": 47.2,
         "trades_per_year": 9.2,
-        "fees_eur": 28.49
+        "fees_eur": 29.89
       },
       {
         "exposure_pct": 80,
-        "cagr_pct": 7.09,
-        "eur_per_year_on_500": 35.5,
-        "max_dd_pct": 36.3,
-        "mc_dd_p95": 61.6,
+        "cagr_pct": 9.38,
+        "eur_per_year_on_500": 46.9,
+        "max_dd_pct": 30.4,
+        "mc_dd_p95": 56.6,
         "trades_per_year": 9.2,
-        "fees_eur": 37.89
+        "fees_eur": 40.2
       },
       {
         "exposure_pct": 100,
-        "cagr_pct": 7.29,
-        "eur_per_year_on_500": 36.4,
-        "max_dd_pct": 43.6,
-        "mc_dd_p95": 69.6,
+        "cagr_pct": 10.2,
+        "eur_per_year_on_500": 51.0,
+        "max_dd_pct": 36.7,
+        "mc_dd_p95": 63.9,
         "trades_per_year": 9.2,
-        "fees_eur": 46.14
+        "fees_eur": 49.58
       }
     ]
   }

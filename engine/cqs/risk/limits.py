@@ -28,6 +28,7 @@ class RiskLimits(BaseModel):
     correlation_threshold: float = 0.7
     correlated_size_factor: float = 0.5
     max_consecutive_api_errors: int = 5
+    trend_filter_allocation_pct: float = 10.0
 
     @field_validator("leverage")
     @classmethod
@@ -42,6 +43,13 @@ class RiskLimits(BaseModel):
         for k, r in v.items():
             if not 0 < r <= 0.5:
                 raise ValueError(f"riesgo por operación de {k} fuera de (0, 0.5] %: {r}")
+        return v
+
+    @field_validator("trend_filter_allocation_pct")
+    @classmethod
+    def _allocation(cls, v: float) -> float:
+        if not 0 < v <= 100:
+            raise ValueError("la asignación debe estar en (0, 100] %: sin apalancamiento")
         return v
 
     @field_validator("max_drawdown_pct", "max_daily_loss_pct", "max_total_exposure_pct")

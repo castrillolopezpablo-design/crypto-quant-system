@@ -1,0 +1,49 @@
+name: Paper trading diario
+
+# Un paso de paper trading del filtro de tendencia tras el cierre diario UTC. Solo PAPER:
+# no usa claves de exchange (datos públicos de Bitvavo). El estado (SQLite) vive en la rama `paper`.
+on:
+  schedule:
+    - cron: "15 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper
+  cancel-in-progress: false
+
+jobs:
+  step:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recuperar estado (rama paper)
+        run: |
+          git fetch origin paper:paper 2>/dev/null && git worktree add paperstate paper || mkdir -p paperstate
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e engine
+      - name: Paso de paper trading
+        run: |
+          python -m cqs.paper.cli --db sqlite:///paperstate/state.db step | tee paperstate/last_step.json
+          python -m cqs.paper.cli --db sqlite:///paperstate/state.db status | tee paperstate/status.json
+      - name: Guardar estado
+        if: always()
+        working-directory: paperstate
+        run: |
+          if [ ! -d .git ] && [ ! -f .git ]; then
+            git init -q -b paper && git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          fi
+          git config user.name "cqs-paper-bot"
+          git config user.email "cqs-paper-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -qm "paper: $(date -u +%F)"
+          git push origin HEAD:paper

@@ -38,6 +38,16 @@ class ParquetStore:
         os.replace(tmp, p)
         return merged
 
+    def replace(self, exchange: str, symbol: str, tf: Timeframe, df: pd.DataFrame) -> pd.DataFrame:
+        """Sustituye la serie completa (para series derivadas que se reconstruyen desde 15m)."""
+        out = normalize(df)
+        p = self.path(exchange, symbol, tf)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        tmp = p.with_suffix(".parquet.tmp")
+        out.to_parquet(tmp)
+        os.replace(tmp, p)
+        return out
+
     def last_timestamp(self, exchange: str, symbol: str, tf: Timeframe) -> pd.Timestamp | None:
         df = self.load(exchange, symbol, tf)
         return None if df.empty else df.index[-1]
