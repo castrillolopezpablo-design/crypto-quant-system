@@ -1,0 +1,12 @@
+mode: paper            # el sistema SIEMPRE arranca en paper; live requiere autorización explícita
+exchange: bitvavo
+quote_currency: EUR
+symbols: [BTC/EUR, ETH/EUR]
+timeframes: [15m, 1h, 4h, 1d]
+fees:                  # se sobrescriben con las comisiones leídas del exchange al arrancar
+  maker_pct: 0.15
+  taker_pct: 0.25
+strategies:
+  trend: {enabled: true}
+  breakout: {enabled: true}
+  mean_reversion: {enabled: true}

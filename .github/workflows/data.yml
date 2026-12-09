@@ -1,0 +1,81 @@
+name: Datos históricos
+
+# Descarga velas reales BTC/EUR y ETH/EUR, construye 1h/4h/1d desde 15m, valida y publica
+# los Parquet + informe de volatilidad en la rama `data` (y como artifact).
+on:
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "Fecha inicial (YYYY-MM-DD)"
+        default: "2019-01-01"
+  schedule:
+    - cron: "17 3 * * 1"  # lunes 03:17 UTC
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data
+  cancel-in-progress: false
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      SINCE: ${{ inputs.since || '2019-01-01' }}
+      ROOT: ${{ github.workspace }}/datastore
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recuperar datos previos (rama data)
+        run: |
+          git fetch origin data:data 2>/dev/null && git worktree add datastore data || mkdir -p datastore
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e engine
+      - name: Bitvavo (exchange operativo)
+        continue-on-error: true
+        run: |
+          for s in BTC/EUR ETH/EUR; do
+            python -m cqs.data.cli --root "$ROOT" download --source ccxt:bitvavo --symbol $s --tf 15m --since "$SINCE" --limit 1440
+            python -m cqs.data.cli --root "$ROOT" build --exchange bitvavo --symbol $s
+            python -m cqs.data.cli --root "$ROOT" report --exchange bitvavo --symbol $s --cost 0.60 --out "$ROOT/reports/bitvavo-${s/\//-}.json"
+          done
+      - name: Kraken (alternativa)
+        continue-on-error: true
+        run: |
+          for s in BTC/EUR ETH/EUR; do
+            python -m cqs.data.cli --root "$ROOT" download --source ccxt:kraken --symbol $s --tf 15m --since "$SINCE" --limit 720
+          done
+      - name: Binance Vision (historia larga de investigación)
+        continue-on-error: true
+        run: |
+          for s in BTC/EUR ETH/EUR; do
+            python -m cqs.data.cli --root "$ROOT" download --source binance-vision --symbol $s --tf 15m --since "${SINCE:0:7}"
+            python -m cqs.data.cli --root "$ROOT" build --exchange binance --symbol $s
+            python -m cqs.data.cli --root "$ROOT" report --exchange binance --symbol $s --cost 0.60 --out "$ROOT/reports/binance-${s/\//-}.json"
+          done
+      - name: Resumen
+        run: |
+          find "$ROOT" -name '*.parquet' -printf '%p %s bytes\n' | sort
+          cat "$ROOT"/reports/*.json 2>/dev/null || echo "sin informes"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ohlcv-${{ github.run_id }}
+          path: |
+            datastore/**/*.parquet
+            datastore/reports/*.json
+          retention-days: 30
+      - name: Publicar en la rama data
+        working-directory: datastore
+        run: |
+          git config user.name "cqs-data-bot"
+          git config user.email "cqs-data-bot@users.noreply.github.com"
+          if [ ! -d .git ] && [ ! -f .git ]; then
+            git init -q -b data && git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          fi
+          git add -A
+          git diff --cached --quiet && echo "sin cambios" && exit 0
+          git commit -qm "data: actualización $(date -u +%F)"
+          git push origin HEAD:data
