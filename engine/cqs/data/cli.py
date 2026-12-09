@@ -58,7 +58,7 @@ def _build(args: argparse.Namespace, store: ParquetStore) -> int:
     code = 0
     for tf in (Timeframe.H1, Timeframe.H4, Timeframe.D1):
         out = resample_ohlcv(base, Timeframe.M15, tf)
-        store.upsert(args.exchange, args.symbol, tf, out)
+        store.replace(args.exchange, args.symbol, tf, out)
         rep = validate_ohlcv(out, tf)
         print(rep.summary())
         code = code or (0 if rep.ok else 2)

@@ -24,9 +24,18 @@ def test_incomplete_bucket_is_dropped_no_lookahead():
     assert len(out) == 2
 
 
-def test_bucket_with_gap_is_dropped():
-    df = make_ohlcv(16 * 2)
-    df = df.drop(df.index[20])
+def test_short_maintenance_gap_keeps_bucket_but_large_gap_drops_it():
+    df = make_ohlcv(96 * 3)
+    small = df.drop(df.index[96 + 10 : 96 + 18])  # 2 h sin velas el segundo día
+    out = resample_ohlcv(small, Timeframe.M15, Timeframe.D1)
+    assert len(out) == 3
+    assert out.iloc[1]["volume"] < resample_ohlcv(df, Timeframe.M15, Timeframe.D1).iloc[1]["volume"]
+    big = df.drop(df.index[96 : 96 + 40])  # 10 h sin velas
+    assert len(resample_ohlcv(big, Timeframe.M15, Timeframe.D1)) == 2
+
+
+def test_last_bucket_requires_elapsed_interval_even_with_coverage():
+    df = make_ohlcv(16 + 15)  # la segunda vela de 4h tiene 15/16 velas y aún no ha terminado
     out = resample_ohlcv(df, Timeframe.M15, Timeframe.H4)
     assert len(out) == 1
 
