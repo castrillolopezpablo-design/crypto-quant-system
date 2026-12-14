@@ -17,7 +17,7 @@
     },
     {
       "timeframe": "1h",
-      "bars": 60523,
+      "bars": 60526,
       "first": "2020-01-03 08:00:00+00:00",
       "last": "2026-11-30 23:00:00+00:00",
       "std_bar_pct": 0.834,
@@ -30,28 +30,28 @@
     },
     {
       "timeframe": "4h",
-      "bars": 15117,
+      "bars": 15128,
       "first": "2020-01-03 08:00:00+00:00",
       "last": "2026-11-30 20:00:00+00:00",
-      "std_bar_pct": 1.6339,
-      "median_abs_bar_pct": 0.6479,
-      "atr14_median_pct": 1.9676,
-      "annualized_vol_pct": 76.46,
+      "std_bar_pct": 1.6342,
+      "median_abs_bar_pct": 0.6482,
+      "atr14_median_pct": 1.9681,
+      "annualized_vol_pct": 76.48,
       "roundtrip_cost_pct": 0.6,
       "cost_over_std": 0.367,
       "cost_in_R_2atr": 0.152
     },
     {
       "timeframe": "1d",
-      "bars": 2508,
+      "bars": 2523,
       "first": "2020-01-04 00:00:00+00:00",
       "last": "2026-11-30 00:00:00+00:00",
-      "std_bar_pct": 4.1866,
-      "median_abs_bar_pct": 1.8472,
-      "atr14_median_pct": 5.2635,
-      "annualized_vol_pct": 79.98,
+      "std_bar_pct": 4.1712,
+      "median_abs_bar_pct": 1.8483,
+      "atr14_median_pct": 5.2695,
+      "annualized_vol_pct": 79.69,
       "roundtrip_cost_pct": 0.6,
-      "cost_over_std": 0.143,
+      "cost_over_std": 0.144,
       "cost_in_R_2atr": 0.057
     }
   ]
